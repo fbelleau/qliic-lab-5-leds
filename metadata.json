@@ -1,0 +1,6 @@
+{
+  "name": "MicroBlocks Lab — Séquenceur 3 LEDs",
+  "description": "Générateur de script MicroBlocks (.ubp) et simulateur interactif pour faire clignoter 3 LEDs de façon alternative avec 5 procédures distinctes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
