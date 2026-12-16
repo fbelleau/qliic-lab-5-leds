@@ -147,10 +147,10 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       downloadUbp: 'Télécharger .ubp',
     },
     hero: {
-      kicker: 'MicroBlocks · ESP32 (pins 13, 12, 14, 27, 28) · Bouton mode Pin 2 (1 à 10)',
+      kicker: 'MicroBlocks · ESP32 (pins 12, 14, 27, 33, 32) · Bouton mode Pin 13 (1 à 10)',
       title: 'QliiC Lab :: Jeu de lumières avec 5 LEDs',
       subtitle:
-        'Testez en direct dix modes de clignotement sur 5 LEDs différentes (rouge, jaune, verte, bleue, blanche) pilotés par un bouton sur la broche 2, puis ouvrez ou téléchargez le script .ubp dans MicroBlocks.',
+        'Testez en direct dix modes de clignotement sur 5 LEDs différentes (rouge, jaune, verte, bleue, blanche) pilotés par un bouton sur la broche 13, puis ouvrez ou téléchargez le script .ubp dans MicroBlocks.',
       languageLabel: 'Langue',
       intro: {
         projectTitle: 'Le projet',
@@ -158,10 +158,10 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
           'Bienvenue dans ce projet où tu vas créer ton propre jeu de lumières avec 5 LEDs de couleurs différentes : rouge, jaune, verte, bleue et blanche. Grâce à une petite carte électronique ESP32, tu vas programmer 10 animations lumineuses super cool, du chenillard classique jusqu’à la comète et au battement de cœur qui changent doucement d’intensité.',
         wiringTitle: 'Le montage du circuit',
         wiringBody:
-          'Pour construire ton circuit, rien de compliqué ! Tu branches chaque LED sur les broches 13, 12, 14, 27 et 28 de ta carte ESP32 avec un câble Dupont à trois broches : le fil blanc va sur la broche jaune du signal, le fil noir va sur GND, et rien au milieu. Tu ajoutes ensuite un bouton-poussoir sur la broche 2.',
+          'Pour construire ton circuit, rien de compliqué ! Tu branches chaque LED sur les broches 12, 14, 27, 33 et 32 de ta carte ESP32 avec un câble Dupont à trois broches : le fil blanc va sur la broche jaune du signal, le fil noir va sur GND, et rien au milieu. Tu ajoutes ensuite un bouton-poussoir sur la broche 13.',
         experimentTitle: 'L’expérimentation',
         experimentBody:
-          'Avant même de toucher aux vrais fils, teste tout ici dans le simulateur ! Appuie sur le bouton de la broche 2 pour faire passer la variable mode de 1 à 10 et observer chaque effet en direct. Change la vitesse avec le curseur, regarde les blocs MicroBlocks s’illuminer, puis envoie ton programme sur la carte pour voir la magie opérer.',
+          'Avant même de toucher aux vrais fils, teste tout ici dans le simulateur ! Appuie sur le bouton de la broche 13 pour faire passer la variable mode de 1 à 10 et observer chaque effet en direct. Change la vitesse avec le curseur, regarde les blocs MicroBlocks s’illuminer, puis envoie ton programme sur la carte pour voir la magie opérer.',
         motivation:
           'Prêt à relever le défi ? Lance-toi, bidouille les réglages, invente tes propres rythmes et découvre à quel point l’électronique et le code peuvent être amusants !',
         viewWiringLink: 'Voir le schéma de montage',
@@ -178,7 +178,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       delayLabel: 'Délai :',
       buttonTitle: (pin) => `Bouton poussoir · Broche ${pin}`,
       buttonClickHint: 'cliquer = mode +1',
-      buttonPressLabel: 'Appuyer bouton Pin 2',
+      buttonPressLabel: 'Appuyer bouton Pin 13',
       chronogramTitleDigital: 'Chronogramme logique (5 voies · HIGH / LOW)',
       chronogramTitlePwm: 'Oscillogramme d’intensité PWM (5 voies · 0 à 1023)',
       chronogramHint: 'Cliquez sur une étape pour inspecter l’état exact des 5 broches.',
@@ -241,8 +241,8 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       importStep2:
         'Connectez votre carte ESP32 en USB dans microblocks.fun puis démarrez le script.',
       importStep3: (boardName, pinsText) =>
-        `Câblez les 5 LEDs + le bouton sur ${boardName} (broches ${pinsText}) et appuyez sur le bouton Pin 2 pour changer de mode.`,
-      descComplete: 'QliiC Lab :: Jeu de lumières 5 LEDs (10 modes par bouton Pin 2)',
+        `Câblez les 5 LEDs + le bouton sur ${boardName} (broches ${pinsText}) et appuyez sur le bouton Pin 13 pour changer de mode.`,
+      descComplete: 'QliiC Lab :: Jeu de lumières 5 LEDs (10 modes par bouton Pin 13)',
       descPwmOnly: 'QliiC Lab :: 5 modes PWM pour 5 LEDs',
       descSingle: (num, title) => `Mode ${num} : ${title}`,
       specHelperOff: 'éteindre les 5 LEDs',
@@ -250,7 +250,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     footer: {
       left: 'QliiC Lab :: Jeu de lumières avec 5 LEDs — Générateur et simulateur MicroBlocks (.ubp)',
-      right: 'ESP32 DevKit (pins 13, 12, 14, 27, 28 + bouton pin 2) · Raspberry PI Pico · micro:bit',
+      right: 'ESP32 DevKit (pins 12, 14, 27, 33, 32 + bouton pin 13) · Raspberry PI Pico · micro:bit',
     },
     ledColors: {
       red: 'Rouge',
@@ -372,10 +372,10 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       downloadUbp: 'Download .ubp',
     },
     hero: {
-      kicker: 'MicroBlocks · ESP32 (pins 13, 12, 14, 27, 28) · Mode Button Pin 2 (1 to 10)',
+      kicker: 'MicroBlocks · ESP32 (pins 12, 14, 27, 33, 32) · Mode Button Pin 13 (1 to 10)',
       title: 'QliiC Lab :: 5-LED Light Show',
       subtitle:
-        'Test ten blinking modes live across 5 distinct LEDs (red, yellow, green, blue, white) switched by a push button on pin 2, then open or download the ready-to-run .ubp script in MicroBlocks.',
+        'Test ten blinking modes live across 5 distinct LEDs (red, yellow, green, blue, white) switched by a push button on pin 13, then open or download the ready-to-run .ubp script in MicroBlocks.',
       languageLabel: 'Language',
       intro: {
         projectTitle: 'The Project',
@@ -383,10 +383,10 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
           'Welcome to this project where you get to build your own light show with 5 different colored LEDs: red, yellow, green, blue, and white. Using a tiny ESP32 electronics board, you will code 10 awesome light animations, from a classic chaser to a glowing comet and a gentle heartbeat that smoothly fade in and out.',
         wiringTitle: 'Building the Circuit',
         wiringBody:
-          'Putting the circuit together is super easy! You plug each LED into pins 13, 12, 14, 27, and 28 on your ESP32 using a 3-pin Dupont cable: the white wire goes on the yellow signal pin, the black wire goes on GND, and the middle pin stays empty. Then you connect a push button to pin 2.',
+          'Putting the circuit together is super easy! You plug each LED into pins 12, 14, 27, 33, and 32 on your ESP32 using a 3-pin Dupont cable: the white wire goes on the yellow signal pin, the black wire goes on GND, and the middle pin stays empty. Then you connect a push button to pin 13.',
         experimentTitle: 'Time to Experiment',
         experimentBody:
-          'Before even touching real wires, try everything right here in the simulator! Press the pin 2 button to step the mode variable from 1 to 10 and watch each effect live. Slide the speed control, see the MicroBlocks light up in sync, and send your code to the board to watch the magic happen.',
+          'Before even touching real wires, try everything right here in the simulator! Press the pin 13 button to step the mode variable from 1 to 10 and watch each effect live. Slide the speed control, see the MicroBlocks light up in sync, and send your code to the board to watch the magic happen.',
         motivation:
           'Ready for the challenge? Jump in, tweak the settings, invent your own rhythms, and discover how much fun electronics and coding can really be!',
         viewWiringLink: 'View wiring diagram',
@@ -403,7 +403,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       delayLabel: 'Delay:',
       buttonTitle: (pin) => `Push button · Pin ${pin}`,
       buttonClickHint: 'click = mode +1',
-      buttonPressLabel: 'Press Pin 2 Button',
+      buttonPressLabel: 'Press Pin 13 Button',
       chronogramTitleDigital: 'Logic timing diagram (5 channels · HIGH / LOW)',
       chronogramTitlePwm: 'PWM intensity waveform (5 channels · 0 to 1023)',
       chronogramHint: 'Click any step to inspect the exact state of all 5 pins.',
@@ -466,8 +466,8 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       importStep2:
         'Connect your ESP32 board over USB in microblocks.fun and start the script.',
       importStep3: (boardName, pinsText) =>
-        `Wire the 5 LEDs + push button on ${boardName} (pins ${pinsText}) and press the Pin 2 button to cycle modes.`,
-      descComplete: 'QliiC Lab :: 5-LED Light Show (10 modes selected via Pin 2 button)',
+        `Wire the 5 LEDs + push button on ${boardName} (pins ${pinsText}) and press the Pin 13 button to cycle modes.`,
+      descComplete: 'QliiC Lab :: 5-LED Light Show (10 modes selected via Pin 13 button)',
       descPwmOnly: 'QliiC Lab :: 5 PWM modes for 5 LEDs',
       descSingle: (num, title) => `Mode ${num}: ${title}`,
       specHelperOff: 'turn off all 5 LEDs',
@@ -475,7 +475,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     footer: {
       left: 'QliiC Lab :: 5-LED Light Show — MicroBlocks Script Generator & Simulator (.ubp)',
-      right: 'ESP32 DevKit (pins 13, 12, 14, 27, 28 + button pin 2) · Raspberry PI Pico · micro:bit',
+      right: 'ESP32 DevKit (pins 12, 14, 27, 33, 32 + button pin 13) · Raspberry PI Pico · micro:bit',
     },
     ledColors: {
       red: 'Red',
@@ -597,10 +597,10 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       downloadUbp: 'Descargar .ubp',
     },
     hero: {
-      kicker: 'MicroBlocks · ESP32 (pines 13, 12, 14, 27, 28) · Botón de modo Pin 2 (1 a 10)',
+      kicker: 'MicroBlocks · ESP32 (pines 12, 14, 27, 33, 32) · Botón de modo Pin 13 (1 a 10)',
       title: 'QliiC Lab :: Juego de luces con 5 LEDs',
       subtitle:
-        'Prueba en vivo diez modos de parpadeo en 5 LEDs diferentes (rojo, amarillo, verde, azul, blanco) controlados por un botón en el pin 2 y abre o descarga el archivo .ubp en MicroBlocks.',
+        'Prueba en vivo diez modos de parpadeo en 5 LEDs diferentes (rojo, amarillo, verde, azul, blanco) controlados por un botón en el pin 13 y abre o descarga el archivo .ubp en MicroBlocks.',
       languageLabel: 'Idioma',
       intro: {
         projectTitle: 'El proyecto',
@@ -608,10 +608,10 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
           '¡Bienvenido a este proyecto donde vas a crear tu propio juego de luces con 5 LEDs de colores diferentes: rojo, amarillo, verde, azul y blanco! Con una pequeña placa ESP32 vas a programar 10 animaciones geniales, desde la cascada clásica hasta un cometa luminoso y un latido que cambian suavemente de brillo.',
         wiringTitle: 'Montaje del circuito',
         wiringBody:
-          'Armar tu circuito es súper fácil. Conectas cada LED a los pines 13, 12, 14, 27 y 28 de tu ESP32 con un cable Dupont de tres pines: el cable blanco va en el pin amarillo de señal, el cable negro en GND y el centro queda vacío. Después conectas un botón pulsador en el pin 2.',
+          'Armar tu circuito es súper fácil. Conectas cada LED a los pines 12, 14, 27, 33 y 32 de tu ESP32 con un cable Dupont de tres pines: el cable blanco va en el pin amarillo de señal, el cable negro en GND y el centro queda vacío. Después conectas un botón pulsador en el pin 13.',
         experimentTitle: 'Experimentación',
         experimentBody:
-          'Antes de tocar los cables reales, ¡pruébalo todo aquí en el simulador! Pulsa el botón del pin 2 para cambiar la variable mode del 1 al 10 y ver cada efecto en directo. Cambia la velocidad, mira cómo se iluminan los bloques MicroBlocks y carga tu programa en la placa para ver la magia.',
+          'Antes de tocar los cables reales, ¡pruébalo todo aquí en el simulador! Pulsa el botón del pin 13 para cambiar la variable mode del 1 al 10 y ver cada efecto en directo. Cambia la velocidad, mira cómo se iluminan los bloques MicroBlocks y carga tu programa en la placa para ver la magia.',
         motivation:
           '¿Listo para el reto? ¡Anímate, juega con los controles, inventa tus propios ritmos y descubre lo divertido que puede ser programar electrónica!',
         viewWiringLink: 'Ver el esquema de montaje',
@@ -628,7 +628,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       delayLabel: 'Retardo:',
       buttonTitle: (pin) => `Botón pulsador · Pin ${pin}`,
       buttonClickHint: 'clic = modo +1',
-      buttonPressLabel: 'Pulsar botón Pin 2',
+      buttonPressLabel: 'Pulsar botón Pin 13',
       chronogramTitleDigital: 'Cronograma lógico (5 canales · HIGH / LOW)',
       chronogramTitlePwm: 'Forma de onda de intensidad PWM (5 canales · 0 a 1023)',
       chronogramHint: 'Haz clic en cualquier paso para inspeccionar el estado exacto de los 5 pines.',
@@ -691,8 +691,8 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       importStep2:
         'Conecta tu placa ESP32 por USB en microblocks.fun y ejecuta el programa.',
       importStep3: (boardName, pinsText) =>
-        `Conecta los 5 LEDs y el botón en ${boardName} (pines ${pinsText}) y pulsa el botón del Pin 2 para cambiar de modo.`,
-      descComplete: 'QliiC Lab :: Juego de luces 5 LEDs (10 modos con botón Pin 2)',
+        `Conecta los 5 LEDs y el botón en ${boardName} (pines ${pinsText}) y pulsa el botón del Pin 13 para cambiar de modo.`,
+      descComplete: 'QliiC Lab :: Juego de luces 5 LEDs (10 modos con botón Pin 13)',
       descPwmOnly: 'QliiC Lab :: 5 modos PWM para 5 LEDs',
       descSingle: (num, title) => `Modo ${num}: ${title}`,
       specHelperOff: 'apagar los 5 LEDs',
@@ -700,7 +700,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     footer: {
       left: 'QliiC Lab :: Juego de luces con 5 LEDs — Generador y simulador MicroBlocks (.ubp)',
-      right: 'ESP32 DevKit (pines 13, 12, 14, 27, 28 + botón pin 2) · Raspberry PI Pico · micro:bit',
+      right: 'ESP32 DevKit (pines 12, 14, 27, 33, 32 + botón pin 13) · Raspberry PI Pico · micro:bit',
     },
     ledColors: {
       red: 'Rojo',
@@ -822,10 +822,10 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       downloadUbp: 'Baixar .ubp',
     },
     hero: {
-      kicker: 'MicroBlocks · ESP32 (pinos 13, 12, 14, 27, 28) · Botão de modo Pino 2 (1 a 10)',
+      kicker: 'MicroBlocks · ESP32 (pinos 12, 14, 27, 33, 32) · Botão de modo Pino 13 (1 a 10)',
       title: 'QliiC Lab :: Jogo de luzes com 5 LEDs',
       subtitle:
-        'Teste ao vivo dez modos de piscar em 5 LEDs diferentes (vermelho, amarelo, verde, azul, branco) trocados por um botão no pino 2, depois abra ou baixe o arquivo .ubp no MicroBlocks.',
+        'Teste ao vivo dez modos de piscar em 5 LEDs diferentes (vermelho, amarelo, verde, azul, branco) trocados por um botão no pino 13, depois abra ou baixe o arquivo .ubp no MicroBlocks.',
       languageLabel: 'Idioma',
       intro: {
         projectTitle: 'O projeto',
@@ -833,10 +833,10 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
           'Bem-vindo a este projeto onde você vai criar o seu próprio jogo de luzes com 5 LEDs de cores diferentes: vermelho, amarelo, verde, azul e branco. Usando uma pequena placa ESP32, você vai programar 10 animações muito legais, da cascata clássica até o cometa e o batimento cardíaco que variam de brilho suavemente.',
         wiringTitle: 'Montagem do circuito',
         wiringBody:
-          'Montar o circuito não tem segredo! Você liga cada LED nos pinos 13, 12, 14, 27 e 28 da placa ESP32 com um cabo Dupont de três pinos: o fio branco vai no pino amarelo de sinal, o fio preto vai no GND e nada no meio. Depois é só adicionar um botão no pino 2.',
+          'Montar o circuito não tem segredo! Você liga cada LED nos pinos 12, 14, 27, 33 e 32 da placa ESP32 com um cabo Dupont de três pinos: o fio branco vai no pino amarelo de sinal, o fio preto vai no GND e nada no meio. Depois é só adicionar um botão no pino 13.',
         experimentTitle: 'Experimentação',
         experimentBody:
-          'Antes mesmo de mexer nos fios reais, teste tudo aqui no simulador! Aperte o botão do pino 2 para mudar a variável mode de 1 a 10 e ver cada efeito ao vivo. Altere a velocidade, acompanhe os blocos MicroBlocks acendendo e envie o código para a placa para ver a mágica acontecer.',
+          'Antes mesmo de mexer nos fios reais, teste tudo aqui no simulador! Aperte o botão do pino 13 para mudar a variável mode de 1 a 10 e ver cada efeito ao vivo. Altere a velocidade, acompanhe os blocos MicroBlocks acendendo e envie o código para a placa para ver a mágica acontecer.',
         motivation:
           'Pronto para o desafio? Mergulhe nessa aventura, mexa nos ajustes, invente seus próprios ritmos e descubra como eletrônica e programação são divertidas!',
         viewWiringLink: 'Ver esquema de montagem',
@@ -853,7 +853,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       delayLabel: 'Atraso:',
       buttonTitle: (pin) => `Botão de pressão · Pino ${pin}`,
       buttonClickHint: 'clicar = modo +1',
-      buttonPressLabel: 'Pressionar botão Pino 2',
+      buttonPressLabel: 'Pressionar botão Pino 13',
       chronogramTitleDigital: 'Cronograma lógico (5 canais · HIGH / LOW)',
       chronogramTitlePwm: 'Forma de onda de intensidade PWM (5 canais · 0 a 1023)',
       chronogramHint: 'Clique em qualquer etapa para inspecionar o estado exato dos 5 pinos.',
@@ -916,8 +916,8 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       importStep2:
         'Conecte sua placa ESP32 via USB em microblocks.fun e inicie o programa.',
       importStep3: (boardName, pinsText) =>
-        `Ligue os 5 LEDs e o botão na placa ${boardName} (pinos ${pinsText}) e pressione o botão no Pino 2 para trocar de modo.`,
-      descComplete: 'QliiC Lab :: Jogo de luzes 5 LEDs (10 modos via botão Pino 2)',
+        `Ligue os 5 LEDs e o botão na placa ${boardName} (pinos ${pinsText}) e pressione o botão no Pino 13 para trocar de modo.`,
+      descComplete: 'QliiC Lab :: Jogo de luzes 5 LEDs (10 modos via botão Pino 13)',
       descPwmOnly: 'QliiC Lab :: 5 modos PWM para 5 LEDs',
       descSingle: (num, title) => `Modo ${num}: ${title}`,
       specHelperOff: 'apagar todos os 5 LEDs',
@@ -925,7 +925,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     footer: {
       left: 'QliiC Lab :: Jogo de luzes com 5 LEDs — Gerador e simulador MicroBlocks (.ubp)',
-      right: 'ESP32 DevKit (pinos 13, 12, 14, 27, 28 + botão pino 2) · Raspberry PI Pico · micro:bit',
+      right: 'ESP32 DevKit (pinos 12, 14, 27, 33, 32 + botão pino 13) · Raspberry PI Pico · micro:bit',
     },
     ledColors: {
       red: 'Vermelho',
@@ -1047,10 +1047,10 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       downloadUbp: '.ubp herunterladen',
     },
     hero: {
-      kicker: 'MicroBlocks · ESP32 (Pins 13, 12, 14, 27, 28) · Modus-Taster Pin 2 (1 bis 10)',
+      kicker: 'MicroBlocks · ESP32 (Pins 12, 14, 27, 33, 32) · Modus-Taster Pin 13 (1 bis 10)',
       title: 'QliiC Lab :: Lichtspiel mit 5 LEDs',
       subtitle:
-        'Teste zehn Blinkmodi live auf 5 verschiedenen LEDs (Rot, Gelb, Grün, Blau, Weiß), umschaltbar per Taster an Pin 2, und öffne oder exportiere die fertige .ubp-Datei direkt in MicroBlocks.',
+        'Teste zehn Blinkmodi live auf 5 verschiedenen LEDs (Rot, Gelb, Grün, Blau, Weiß), umschaltbar per Taster an Pin 13, und öffne oder exportiere die fertige .ubp-Datei direkt in MicroBlocks.',
       languageLabel: 'Sprache',
       intro: {
         projectTitle: 'Das Projekt',
@@ -1058,10 +1058,10 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
           'Willkommen zu diesem Projekt, bei dem du dein eigenes Lichtspiel mit 5 bunten LEDs baust: Rot, Gelb, Grün, Blau und Weiß. Mit einer kleinen ESP32-Platine programmierst du 10 coole Lichteffekte – vom klassischen Lauflicht bis zum Kometen und Herzschlag, die ganz sanft heller und dunkler leuchten.',
         wiringTitle: 'Schaltung aufbauen',
         wiringBody:
-          'Der Aufbau ist kinderleicht! Du steckst jede LED mit einem 3-Pin-Dupont-Kabel an die Pins 13, 12, 14, 27 und 28 deines ESP32: Das weiße Kabel kommt auf den gelben Signal-Pin, das schwarze auf GND und die Mitte bleibt frei. Zum Schluss schließt du noch einen Drucktaster an Pin 2 an.',
+          'Der Aufbau ist kinderleicht! Du steckst jede LED mit einem 3-Pin-Dupont-Kabel an die Pins 12, 14, 27, 33 und 32 deines ESP32: Das weiße Kabel kommt auf den gelben Signal-Pin, das schwarze auf GND und die Mitte bleibt frei. Zum Schluss schließt du noch einen Drucktaster an Pin 13 an.',
         experimentTitle: 'Ausprobieren & Tüfteln',
         experimentBody:
-          'Bevor du echte Kabel anfasst, teste alles direkt hier im Simulator! Drücke den Taster an Pin 2, um die Variable mode von 1 bis 10 durchzuschalten und jeden Effekt live zu sehen. Ändere das Tempo, beobachte die MicroBlocks-Blöcke und lade dein Programm auf die Platine, um echte Magie zu erleben.',
+          'Bevor du echte Kabel anfasst, teste alles direkt hier im Simulator! Drücke den Taster an Pin 13, um die Variable mode von 1 bis 10 durchzuschalten und jeden Effekt live zu sehen. Ändere das Tempo, beobachte die MicroBlocks-Blöcke und lade dein Programm auf die Platine, um echte Magie zu erleben.',
         motivation:
           'Bereit für die Challenge? Leg einfach los, probiere alles aus, erfinde eigene Rhythmen und entdecke, wie viel Spaß Elektronik und Programmieren machen!',
         viewWiringLink: 'Zum Schaltplan',
@@ -1078,7 +1078,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       delayLabel: 'Verzögerung:',
       buttonTitle: (pin) => `Drucktaster · Pin ${pin}`,
       buttonClickHint: 'Klick = Modus +1',
-      buttonPressLabel: 'Taster Pin 2 drücken',
+      buttonPressLabel: 'Taster Pin 13 drücken',
       chronogramTitleDigital: 'Logik-Zeitdiagramm (5 Kanäle · HIGH / LOW)',
       chronogramTitlePwm: 'PWM-Intensitätsverlauf (5 Kanäle · 0 bis 1023)',
       chronogramHint: 'Klicke auf einen Schritt, um den genauen Zustand aller 5 Pins zu prüfen.',
@@ -1141,8 +1141,8 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       importStep2:
         'Verbinde dein ESP32 per USB in microblocks.fun und starte das Skript.',
       importStep3: (boardName, pinsText) =>
-        `Schließe die 5 LEDs und den Taster am ${boardName} an (Pins ${pinsText}) und drücke Pin 2 zum Umschalten der Modi.`,
-      descComplete: 'QliiC Lab :: Lichtspiel 5 LEDs (10 Modi per Taster Pin 2)',
+        `Schließe die 5 LEDs und den Taster am ${boardName} an (Pins ${pinsText}) und drücke Pin 13 zum Umschalten der Modi.`,
+      descComplete: 'QliiC Lab :: Lichtspiel 5 LEDs (10 Modi per Taster Pin 13)',
       descPwmOnly: 'QliiC Lab :: 5 PWM-Modi für 5 LEDs',
       descSingle: (num, title) => `Modus ${num}: ${title}`,
       specHelperOff: 'alle 5 LEDs ausschalten',
@@ -1150,7 +1150,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     footer: {
       left: 'QliiC Lab :: Lichtspiel mit 5 LEDs — MicroBlocks-Generator & Simulator (.ubp)',
-      right: 'ESP32 DevKit (Pins 13, 12, 14, 27, 28 + Taster Pin 2) · Raspberry PI Pico · micro:bit',
+      right: 'ESP32 DevKit (Pins 12, 14, 27, 33, 32 + Taster Pin 13) · Raspberry PI Pico · micro:bit',
     },
     ledColors: {
       red: 'Rot',
@@ -1272,10 +1272,10 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       downloadUbp: 'تنزيل .ubp',
     },
     hero: {
-      kicker: 'MicroBlocks · لوحة ESP32 (الأطراف 13، 12، 14، 27، 28) · زر الوضع على الطرف 2 (1 إلى 10)',
+      kicker: 'MicroBlocks · لوحة ESP32 (الأطراف 12، 14، 27، 33، 32) · زر الوضع على الطرف 13 (1 إلى 10)',
       title: 'QliiC Lab :: لعبة الأضواء بـ 5 مصابيح LED',
       subtitle:
-        'جرّب مباشرة عشرة أوضاع للوميض على 5 مصابيح LED مختلفة (أحمر، أصفر، أخضر، أزرق، أبيض) يتم التبديل بينها بزر على الطرف 2، ثم افتح أو نزّل ملف .ubp في MicroBlocks.',
+        'جرّب مباشرة عشرة أوضاع للوميض على 5 مصابيح LED مختلفة (أحمر، أصفر، أخضر، أزرق، أبيض) يتم التبديل بينها بزر على الطرف 13، ثم افتح أو نزّل ملف .ubp في MicroBlocks.',
       languageLabel: 'اللغة',
       intro: {
         projectTitle: 'وصف المشروع',
@@ -1283,10 +1283,10 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
           'مرحباً بك في هذا المشروع الممتع حيث ستصنع بنفسك لعبة أضواء رائعة بـ 5 مصابيح LED ملونة: أحمر وأصفر وأخضر وأزرق وأبيض. باستخدام لوحة ESP32 الصغيرة، ستبرمج 10 تأثيرات ضوئية مدهشة، من التتابع السريع حتى المذنّب ونبض القلب الذي يتغيّر سطوعه بنعومة.',
         wiringTitle: 'تركيب الدائرة',
         wiringBody:
-          'تركيب الدائرة سهل جداً! ستصل كل مصباح LED بالأطراف 13 و12 و14 و27 و28 على لوحة ESP32 بكابل Dupont ثلاثي الأطراف: السلك الأبيض في الطرف الأصفر للإشارة، والسلك الأسود في GND، دون أي سلك في الوسط. ثم تضيف زراً ضاغطاً على الطرف 2.',
+          'تركيب الدائرة سهل جداً! ستصل كل مصباح LED بالأطراف 12 و14 و27 و33 و32 على لوحة ESP32 بكابل Dupont ثلاثي الأطراف: السلك الأبيض في الطرف الأصفر للإشارة، والسلك الأسود في GND، دون أي سلك في الوسط. ثم تضيف زراً ضاغطاً على الطرف 13.',
         experimentTitle: 'التجربة والاكتشاف',
         experimentBody:
-          'حتى قبل لمس الأسلاك الحقيقية، جرّب كل شيء هنا في المحاكي! اضغط على زر الطرف 2 لتبديل المتغير mode من 1 إلى 10 ومشاهدة كل تأثير مباشرة. غيّر السرعة، راقب لبنات MicroBlocks تضيء مع كل خطوة، ثم أرسل برنامجك إلى اللوحة لترى النتيجة بعينيك.',
+          'حتى قبل لمس الأسلاك الحقيقية، جرّب كل شيء هنا في المحاكي! اضغط على زر الطرف 13 لتبديل المتغير mode من 1 إلى 10 ومشاهدة كل تأثير مباشرة. غيّر السرعة، راقب لبنات MicroBlocks تضيء مع كل خطوة، ثم أرسل برنامجك إلى اللوحة لترى النتيجة بعينيك.',
         motivation:
           'هل أنت مستعد للتحدي؟ انطلق الآن، جرّب الإعدادات، ابتكر إيقاعاتك الخاصة واكتشف كم هي ممتعة الإلكترونيات والبرمجة!',
         viewWiringLink: 'عرض مخطط التوصيل',
@@ -1303,7 +1303,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       delayLabel: 'التأخير:',
       buttonTitle: (pin) => `زر ضاغط · الطرف ${pin}`,
       buttonClickHint: 'نقر = mode +1',
-      buttonPressLabel: 'اضغط زر الطرف 2',
+      buttonPressLabel: 'اضغط زر الطرف 13',
       chronogramTitleDigital: 'المخطط الزمني المنطقي (5 قنوات · HIGH / LOW)',
       chronogramTitlePwm: 'موجة شدة الإضاءة PWM (5 قنوات · 0 إلى 1023)',
       chronogramHint: 'انقر على أي خطوة لفحص الحالة الدقيقة للأطراف الخمسة.',
@@ -1366,8 +1366,8 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       importStep2:
         'وصّل لوحة ESP32 عبر USB داخل microblocks.fun وشغّل البرنامج.',
       importStep3: (boardName, pinsText) =>
-        `وصّل المصابيح الخمسة والزر بلوحة ${boardName} (الأطراف ${pinsText}) واضغط الزر على الطرف 2 لتبديل الأوضاع.`,
-      descComplete: 'QliiC Lab :: 5 LEDs Light Show (10 modes via Pin 2 button)',
+        `وصّل المصابيح الخمسة والزر بلوحة ${boardName} (الأطراف ${pinsText}) واضغط الزر على الطرف 13 لتبديل الأوضاع.`,
+      descComplete: 'QliiC Lab :: 5 LEDs Light Show (10 modes via Pin 13 button)',
       descPwmOnly: 'QliiC Lab :: 5 PWM modes for 5 LEDs',
       descSingle: (num, title) => `Mode ${num}: ${title}`,
       specHelperOff: 'إطفاء المصابيح الخمسة',
@@ -1375,7 +1375,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     footer: {
       left: 'QliiC Lab :: لعبة الأضواء بـ 5 مصابيح LED — محاكي ومولّد MicroBlocks (.ubp)',
-      right: 'ESP32 DevKit (الأطراف 13، 12، 14، 27، 28 + زر الطرف 2) · Raspberry PI Pico · micro:bit',
+      right: 'ESP32 DevKit (الأطراف 12، 14، 27، 33، 32 + زر الطرف 13) · Raspberry PI Pico · micro:bit',
     },
     ledColors: {
       red: 'أحمر',

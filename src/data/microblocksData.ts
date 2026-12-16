@@ -92,7 +92,7 @@ export interface ProcedureDefinition {
 }
 
 export const PWM_MAX = 1023;
-export const DEFAULT_BUTTON_PIN = 2;
+export const DEFAULT_BUTTON_PIN = 13;
 
 export const LED_COLORS: Record<LedColorId, LedColorSpec> = {
   red: {
@@ -170,8 +170,8 @@ export const BOARD_PRESETS: BoardPreset[] = [
     id: 'esp32',
     name: 'ESP32 DevKit',
     shortName: 'ESP32',
-    defaultPins: [13, 12, 14, 27, 28],
-    defaultButtonPin: 2,
+    defaultPins: [12, 14, 27, 33, 32],
+    defaultButtonPin: 13,
     voltage: '3,3 V',
     gndLabel: 'GND',
     pinRange: [0, 33],

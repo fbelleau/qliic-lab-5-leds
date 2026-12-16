@@ -31,7 +31,7 @@ export default function App() {
   const [activePage, setActivePage] = useState<PageId>('studio');
   const [locale, setLocale] = useState<Locale>('fr');
   const [boardId, setBoardId] = useState<BoardId>('esp32');
-  const [pins, setPins] = useState<FivePins>([13, 12, 14, 27, 28]);
+  const [pins, setPins] = useState<FivePins>([12, 14, 27, 33, 32]);
   const [buttonPin, setButtonPin] = useState<number>(DEFAULT_BUTTON_PIN);
   const [ledColors, setLedColors] = useState<FiveLedColors>([
     'red',

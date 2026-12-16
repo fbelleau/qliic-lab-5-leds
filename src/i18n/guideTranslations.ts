@@ -217,26 +217,26 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       ],
     },
     wiring: {
-      kicker: 'QliiC Lab · Câblage ESP32 · 5 LEDs + Bouton Pin 2 · Fils Dupont Blanc & Noir',
-      title: 'Guide de montage — 5 LEDs (13, 12, 14, 27, 28) et bouton (Pin 2)',
+      kicker: 'QliiC Lab · Câblage ESP32 · 5 LEDs + Bouton Pin 13 · Fils Dupont Blanc & Noir',
+      title: 'Guide de montage — 5 LEDs (12, 14, 27, 33, 32) et bouton (Pin 13)',
       subtitle:
         'Chaque LED (rouge, jaune, verte, bleue, blanche) et le bouton-poussoir sont reliés à la carte ESP32 par un connecteur Dupont 3 pins : fil blanc sur la broche jaune (S), milieu libre (NC) et fil noir sur GND (G).',
       boardSelectLabel: 'Carte sélectionnée :',
-      diagramTitle: 'Schéma ESP32 — 5 LEDs + Bouton Pin 2 (fil blanc sur pin jaune, noir sur GND)',
+      diagramTitle: 'Schéma ESP32 — 5 LEDs + Bouton Pin 13 (fil blanc sur pin jaune, noir sur GND)',
       diagramSubtitle:
         'Connecteurs Dupont 3 pins sans fil au milieu : fil blanc sur la broche jaune S (GPIO) et fil noir sur la masse G (GND).',
       ribbonTitle: 'Code couleur Dupont : Blanc sur pin jaune · Noir sur GND',
       ribbonExplanation:
-        'Les 6 connecteurs Dupont conservent leurs 3 pins (S / V / G) sans fil au milieu : le fil blanc se branche sur la pin jaune Signal (GPIO 13, 12, 14, 27, 28 pour les LEDs et GPIO 2 pour le bouton), et le fil noir sur GND.',
-      moduleNoteTitle: 'Fonctionnement du bouton sur la broche 2',
+        'Les 6 connecteurs Dupont conservent leurs 3 pins (S / V / G) sans fil au milieu : le fil blanc se branche sur la pin jaune Signal (GPIO 12, 14, 27, 33, 32 pour les LEDs et GPIO 13 pour le bouton), et le fil noir sur GND.',
+      moduleNoteTitle: 'Fonctionnement du bouton sur la broche 13',
       moduleNoteBody:
-        'Relié par un fil blanc sur GPIO 2 (pin jaune) et un fil noir sur GND, chaque appui incrémente la variable mode de 1 à 10 (puis revient à 1) pour sélectionner le jeu de lumières actif.',
+        'Relié par un fil blanc sur GPIO 13 (pin jaune) et un fil noir sur GND, chaque appui incrémente la variable mode de 1 à 10 (puis revient à 1) pour sélectionner le jeu de lumières actif.',
       polarityTitle: 'Connecteur Dupont 3 pins (Blanc / Vide / Noir)',
       anodeLabel: 'Pin 1 · Fil blanc → Pin jaune (Signal S / GPIO)',
-      anodeDesc: 'Pilote chaque LED (numérique ou PWM 0..1023) ou lit le bouton sur la pin 2.',
+      anodeDesc: 'Pilote chaque LED (numérique ou PWM 0..1023) ou lit le bouton sur la pin 13.',
       cathodeLabel: 'Pin 2 (sans fil / NC) · Pin 3 · Fil noir → GND (G)',
       cathodeDesc: 'Broche centrale laissée vide ; fil noir relié à la masse commune (0 V).',
-      tableTitle: 'Tableau de câblage — 5 LEDs + Bouton Pin 2',
+      tableTitle: 'Tableau de câblage — 5 LEDs + Bouton Pin 13',
       colWire: 'Câble Dupont (3 pins)',
       colLed: 'Composant',
       colPin: 'Pin 1 · Fil blanc (Jaune)',
@@ -245,7 +245,7 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       wireLabel: (idx) => `Câble 3 pins #${idx}`,
       buttonRowLabel: 'Bouton poussoir',
       commonGndRow: 'Rappel câblage',
-      commonGndDetail: '6 fils blancs sur les pins jaunes (GPIO 13, 12, 14, 27, 28 et 2) · 6 fils noirs sur GND · milieu NC',
+      commonGndDetail: '6 fils blancs sur les pins jaunes (GPIO 12, 14, 27, 33, 32 et 13) · 6 fils noirs sur GND · milieu NC',
       boardTipsTitle: 'Points d’attention sur la carte ESP32',
       gndPinsLabel: 'Pins jaunes & GND :',
       cautionLabel: 'Précaution matérielle :',
@@ -254,18 +254,18 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       checklistSteps: [
         'Débrancher l’USB de l’ESP32 avant de brancher les 5 LEDs et le bouton-poussoir.',
         'Vérifier que chaque fil blanc est sur la pin jaune (S) et chaque fil noir sur GND (G), sans fil au milieu.',
-        'Contrôler l’ordre des 5 LEDs : Rouge (13), Jaune (12), Verte (14), Bleue (27), Blanche (28).',
-        'Vérifier le branchement du bouton-poussoir sur la pin 2 (fil blanc sur pin jaune 2, fil noir sur GND).',
-        'Rebrancher l’USB, cliquer sur « Ouvrir dans MicroBlocks » et presser le bouton Pin 2 pour parcourir les modes 1 à 10.',
+        'Contrôler l’ordre des 5 LEDs : Rouge (12), Jaune (14), Verte (27), Bleue (33), Blanche (32).',
+        'Vérifier le branchement du bouton-poussoir sur la pin 13 (fil blanc sur pin jaune 13, fil noir sur GND).',
+        'Rebrancher l’USB, cliquer sur « Ouvrir dans MicroBlocks » et presser le bouton Pin 13 pour parcourir les modes 1 à 10.',
       ],
       goToSimulator: 'Retour au simulateur',
       boardTips: {
         esp32: {
           pinoutNote:
-            'Sur votre carte d’extension ESP32, branchez les 5 LEDs sur les colonnes GPIO 13, 12, 14, 27 et 28, et le bouton-poussoir sur GPIO 2 (fil blanc sur la rangée jaune, fil noir sur la rangée noire GND).',
+            'Sur votre carte d’extension ESP32, branchez les 5 LEDs sur les colonnes GPIO 12, 14, 27, 33 et 32, et le bouton-poussoir sur GPIO 13 (fil blanc sur la rangée jaune, fil noir sur la rangée noire GND).',
           gndPins: 'Rangée noire GND (G) commune à toutes les colonnes 3 pins de la carte',
           caution:
-            'Évitez GPIO 34, 35, 36 et 39 (entrée seule) ainsi que GPIO 6 à 11 (mémoire Flash). Les broches 13, 12, 14, 27 et 28 supportent parfaitement le PWM, et GPIO 2 convient pour le bouton.',
+            'Évitez GPIO 34, 35, 36 et 39 (entrée seule) ainsi que GPIO 6 à 11 (mémoire Flash). Les broches 12, 14, 27, 33 et 32 supportent parfaitement le PWM, et GPIO 13 convient pour le bouton en pull-up.',
         },
         pico: {
           pinoutNote:
@@ -295,7 +295,7 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       kicker: 'QliiC Lab · Teacher & Student Resource · MicroBlocks Physical Computing',
       title: 'Pedagogical Guide — 5-LED Light Show & Mode Button',
       subtitle:
-        'Learning objectives, target competencies, and inquiry prompts for the 5-LED light show, Pin 2 mode selector (1 to 10), and 10 blinking patterns (5 digital + 5 PWM).',
+        'Learning objectives, target competencies, and inquiry prompts for the 5-LED light show, Pin 13 mode selector (1 to 10), and 10 blinking patterns (5 digital + 5 PWM).',
       metaLine:
         'Suggested duration: 60–90 min · Level: Middle/High School & Maker Labs · Boards: ESP32, Raspberry PI Pico, micro:bit',
       sec1Title: '01. Learning Objectives',
@@ -414,26 +414,26 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       ],
     },
     wiring: {
-      kicker: 'QliiC Lab · ESP32 Wiring · 5 LEDs + Pin 2 Button · White & Black Dupont Wires',
-      title: 'Wiring Guide — 5 LEDs (13, 12, 14, 27, 28) & Button (Pin 2)',
+      kicker: 'QliiC Lab · ESP32 Wiring · 5 LEDs + Pin 13 Button · White & Black Dupont Wires',
+      title: 'Wiring Guide — 5 LEDs (12, 14, 27, 33, 32) & Button (Pin 13)',
       subtitle:
         'Each LED (red, yellow, green, blue, white) and the push button connect to the ESP32 via a 3-pin Dupont housing: white wire on yellow signal pin (S), empty middle pin (NC), and black wire on GND (G).',
       boardSelectLabel: 'Selected board:',
-      diagramTitle: 'ESP32 Schematic — 5 LEDs + Pin 2 Button (White wire on Yellow pin, Black on GND)',
+      diagramTitle: 'ESP32 Schematic — 5 LEDs + Pin 13 Button (White wire on Yellow pin, Black on GND)',
       diagramSubtitle:
         '3-pin Dupont connectors with no middle wire: white wire on yellow pin S (GPIO) and black wire on ground pin G (GND).',
       ribbonTitle: 'Dupont color convention: White on Yellow pin · Black on GND',
       ribbonExplanation:
-        'All 6 Dupont connectors keep their 3-pin housing (S / V / G) with no middle wire: the white wire plugs onto the yellow Signal pin (GPIO 13, 12, 14, 27, 28 for LEDs and GPIO 2 for the button) and the black wire goes to GND.',
-      moduleNoteTitle: 'How the Pin 2 push button works',
+        'All 6 Dupont connectors keep their 3-pin housing (S / V / G) with no middle wire: the white wire plugs onto the yellow Signal pin (GPIO 12, 14, 27, 33, 32 for LEDs and GPIO 13 for the button) and the black wire goes to GND.',
+      moduleNoteTitle: 'How the Pin 13 push button works',
       moduleNoteBody:
-        'Wired with a white wire to GPIO 2 (yellow pin) and black wire to GND, each button press increments the mode variable from 1 to 10 (wrapping back to 1) to select the active lighting pattern.',
+        'Wired with a white wire to GPIO 13 (yellow pin) and black wire to GND, each button press increments the mode variable from 1 to 10 (wrapping back to 1) to select the active lighting pattern.',
       polarityTitle: '3-pin Dupont pinout (White / Empty / Black)',
       anodeLabel: 'Pin 1 · White wire → Yellow pin (Signal S / GPIO)',
-      anodeDesc: 'Drives each LED (digital or 10-bit PWM 0–1023) or reads the button on pin 2.',
+      anodeDesc: 'Drives each LED (digital or 10-bit PWM 0–1023) or reads the button on pin 13.',
       cathodeLabel: 'Pin 2 (no wire / NC) · Pin 3 · Black wire → GND (G)',
       cathodeDesc: 'Center pin stays unwired; black wire connects to common ground (0 V).',
-      tableTitle: 'Wiring table — 5 LEDs + Pin 2 Button',
+      tableTitle: 'Wiring table — 5 LEDs + Pin 13 Button',
       colWire: '3-Pin Dupont Cable',
       colLed: 'Component',
       colPin: 'Pin 1 · White wire (Yellow)',
@@ -442,7 +442,7 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       wireLabel: (idx) => `3-pin cable #${idx}`,
       buttonRowLabel: 'Push button',
       commonGndRow: 'Wiring summary',
-      commonGndDetail: '6 white wires on yellow pins (GPIO 13, 12, 14, 27, 28 & 2) · 6 black wires on GND · middle pin NC',
+      commonGndDetail: '6 white wires on yellow pins (GPIO 12, 14, 27, 33, 32 & 13) · 6 black wires on GND · middle pin NC',
       boardTipsTitle: 'Board-specific wiring notes',
       gndPinsLabel: 'Yellow pins & GND:',
       cautionLabel: 'Hardware caution:',
@@ -451,18 +451,18 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       checklistSteps: [
         'Unplug USB from the ESP32 before wiring the 5 LEDs and push button.',
         'Check that every white wire sits on the yellow pin (S) and every black wire sits on GND (G), with no middle wire.',
-        'Confirm LED order: Red (13), Yellow (12), Green (14), Blue (27), White (28).',
-        'Verify the push button on Pin 2 (white wire on yellow pin 2, black wire on GND).',
-        'Reconnect USB, click "Open in MicroBlocks", and press Pin 2 to cycle modes 1 to 10.',
+        'Confirm LED order: Red (12), Yellow (14), Green (27), Blue (33), White (32).',
+        'Verify the push button on Pin 13 (white wire on yellow pin 13, black wire on GND).',
+        'Reconnect USB, click "Open in MicroBlocks", and press Pin 13 to cycle modes 1 to 10.',
       ],
       goToSimulator: 'Back to simulator',
       boardTips: {
         esp32: {
           pinoutNote:
-            'On your ESP32 expansion board, plug the 5 LEDs into GPIO columns 13, 12, 14, 27, and 28, and the push button into GPIO 2 (white wire on the yellow row, black wire on the black GND row).',
+            'On your ESP32 expansion board, plug the 5 LEDs into GPIO columns 12, 14, 27, 33, and 32, and the push button into GPIO 13 (white wire on the yellow row, black wire on the black GND row).',
           gndPins: 'Black GND (G) row shared across all 3-pin columns on the board',
           caution:
-            'Avoid GPIO 34, 35, 36, and 39 (input-only) and GPIO 6–11 (internal flash). GPIO 13, 12, 14, 27, and 28 support hardware PWM cleanly, and GPIO 2 reads the mode button.',
+            'Avoid GPIO 34, 35, 36, and 39 (input-only) and GPIO 6–11 (internal flash). GPIO 12, 14, 27, 33, and 32 support hardware PWM cleanly, and GPIO 13 reads the mode button with pull-up.',
         },
         pico: {
           pinoutNote:
@@ -611,26 +611,26 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       ],
     },
     wiring: {
-      kicker: 'QliiC Lab · Cableado ESP32 · 5 LEDs + Botón Pin 2 · Hilos Dupont Blanco y Negro',
-      title: 'Guía de montaje — 5 LEDs (13, 12, 14, 27, 28) y botón (Pin 2)',
+      kicker: 'QliiC Lab · Cableado ESP32 · 5 LEDs + Botón Pin 13 · Hilos Dupont Blanco y Negro',
+      title: 'Guía de montaje — 5 LEDs (12, 14, 27, 33, 32) y botón (Pin 13)',
       subtitle:
         'Cada LED (rojo, amarillo, verde, azul, blanco) y el pulsador se conectan al ESP32 con un conector Dupont de 3 pines: hilo blanco en el pin amarillo (S), centro libre (NC) e hilo negro en GND (G).',
       boardSelectLabel: 'Placa seleccionada:',
-      diagramTitle: 'Esquema ESP32 — 5 LEDs + Botón Pin 2 (blanco en pin amarillo, negro en GND)',
+      diagramTitle: 'Esquema ESP32 — 5 LEDs + Botón Pin 13 (blanco en pin amarillo, negro en GND)',
       diagramSubtitle:
         'Conectores Dupont de 3 pines sin hilo central: hilo blanco en el pin amarillo S (GPIO) e hilo negro en GND (G).',
       ribbonTitle: 'Código Dupont: Blanco en pin amarillo · Negro en GND',
       ribbonExplanation:
-        'Los 6 conectores Dupont mantienen sus 3 pines (S / V / G) sin hilo en el medio: el hilo blanco va al pin amarillo de Señal (GPIO 13, 12, 14, 27, 28 para LEDs y GPIO 2 para el botón) y el negro a GND.',
-      moduleNoteTitle: 'Funcionamiento del botón en el pin 2',
+        'Los 6 conectores Dupont mantienen sus 3 pines (S / V / G) sin hilo en el medio: el hilo blanco va al pin amarillo de Señal (GPIO 12, 14, 27, 33, 32 para LEDs y GPIO 13 para el botón) y el negro a GND.',
+      moduleNoteTitle: 'Funcionamiento del botón en el pin 13',
       moduleNoteBody:
-        'Conectado con hilo blanco en GPIO 2 (pin amarillo) y negro en GND, cada pulsación incrementa la variable mode de 1 a 10 para elegir el efecto luminoso activo.',
+        'Conectado con hilo blanco en GPIO 13 (pin amarillo) y negro en GND, cada pulsación incrementa la variable mode de 1 a 10 para elegir el efecto luminoso activo.',
       polarityTitle: 'Conector Dupont 3 pines (Blanco / Vacío / Negro)',
       anodeLabel: 'Pin 1 · Hilo blanco → Pin amarillo (Señal S / GPIO)',
-      anodeDesc: 'Controla cada LED (digital o PWM 0–1023) o lee el botón en el pin 2.',
+      anodeDesc: 'Controla cada LED (digital o PWM 0–1023) o lee el botón en el pin 13.',
       cathodeLabel: 'Pin 2 (sin hilo / NC) · Pin 3 · Hilo negro → GND (G)',
       cathodeDesc: 'Pin central vacío; hilo negro conectado a la masa común (0 V).',
-      tableTitle: 'Tabla de cableado — 5 LEDs + Botón Pin 2',
+      tableTitle: 'Tabla de cableado — 5 LEDs + Botón Pin 13',
       colWire: 'Cable Dupont (3 pines)',
       colLed: 'Componente',
       colPin: 'Pin 1 · Blanco (Amarillo)',
@@ -639,7 +639,7 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       wireLabel: (idx) => `Cable 3 pines #${idx}`,
       buttonRowLabel: 'Botón pulsador',
       commonGndRow: 'Resumen cableado',
-      commonGndDetail: '6 hilos blancos en pines amarillos (GPIO 13, 12, 14, 27, 28 y 2) · 6 hilos negros en GND · centro NC',
+      commonGndDetail: '6 hilos blancos en pines amarillos (GPIO 12, 14, 27, 33, 32 y 13) · 6 hilos negros en GND · centro NC',
       boardTipsTitle: 'Recomendaciones específicas de la placa',
       gndPinsLabel: 'Pines amarillos y GND:',
       cautionLabel: 'Precaución hardware:',
@@ -648,18 +648,18 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       checklistSteps: [
         'Desconectar el USB del ESP32 antes de conectar los 5 LEDs y el pulsador.',
         'Comprobar que cada hilo blanco está en el pin amarillo (S) y cada negro en GND (G), sin hilo central.',
-        'Confirmar el orden de los 5 LEDs: Rojo (13), Amarillo (12), Verde (14), Azul (27), Blanco (28).',
-        'Verificar el pulsador en el Pin 2 (hilo blanco en pin amarillo 2, hilo negro en GND).',
-        'Reconectar el USB, pulsar «Abrir en MicroBlocks» y usar el botón Pin 2 para recorrer los modos 1 a 10.',
+        'Confirmar el orden de los 5 LEDs: Rojo (12), Amarillo (14), Verde (27), Azul (33), Blanco (32).',
+        'Verificar el pulsador en el Pin 13 (hilo blanco en pin amarillo 13, hilo negro en GND).',
+        'Reconectar el USB, pulsar «Abrir en MicroBlocks» y usar el botón Pin 13 para recorrer los modos 1 a 10.',
       ],
       goToSimulator: 'Volver al simulador',
       boardTips: {
         esp32: {
           pinoutNote:
-            'En tu placa de expansión ESP32 conecta los 5 LEDs en GPIO 13, 12, 14, 27 y 28, y el pulsador en GPIO 2 (hilo blanco en la fila amarilla, hilo negro en la fila negra GND).',
+            'En tu placa de expansión ESP32 conecta los 5 LEDs en GPIO 12, 14, 27, 33 y 32, y el pulsador en GPIO 13 (hilo blanco en la fila amarilla, hilo negro en la fila negra GND).',
           gndPins: 'Fila negra GND (G) común a todas las columnas de 3 pines',
           caution:
-            'Evita GPIO 34, 35, 36 y 39 (solo entrada) y GPIO 6–11 (memoria flash). GPIO 13, 12, 14, 27 y 28 admiten PWM por hardware sin problema.',
+            'Evita GPIO 34, 35, 36 y 39 (solo entrada) y GPIO 6–11 (memoria flash). GPIO 12, 14, 27, 33 y 32 admiten PWM por hardware sin problema.',
         },
         pico: {
           pinoutNote:
@@ -808,26 +808,26 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       ],
     },
     wiring: {
-      kicker: 'QliiC Lab · Montagem ESP32 · 5 LEDs + Botão Pino 2 · Fios Dupont Branco e Preto',
-      title: 'Guia de montagem — 5 LEDs (13, 12, 14, 27, 28) e botão (Pino 2)',
+      kicker: 'QliiC Lab · Montagem ESP32 · 5 LEDs + Botão Pino 13 · Fios Dupont Branco e Preto',
+      title: 'Guia de montagem — 5 LEDs (12, 14, 27, 33, 32) e botão (Pino 13)',
       subtitle:
         'Cada LED (vermelho, amarelo, verde, azul, branco) e o botão ligam-se ao ESP32 por um conector Dupont de 3 pinos: fio branco no pino amarelo (S), centro livre (NC) e fio preto no GND (G).',
       boardSelectLabel: 'Placa selecionada:',
-      diagramTitle: 'Esquema ESP32 — 5 LEDs + Botão Pino 2 (branco no pino amarelo, preto no GND)',
+      diagramTitle: 'Esquema ESP32 — 5 LEDs + Botão Pino 13 (branco no pino amarelo, preto no GND)',
       diagramSubtitle:
         'Conectores Dupont de 3 pinos sem fio no meio: fio branco no pino amarelo S (GPIO) e fio preto no GND (G).',
       ribbonTitle: 'Código Dupont: Branco no pino amarelo · Preto no GND',
       ribbonExplanation:
-        'Os 6 conectores Dupont mantêm os 3 pinos (S / V / G) sem fio no centro: o fio branco conecta-se ao pino amarelo Sinal (GPIO 13, 12, 14, 27, 28 para LEDs e GPIO 2 para o botão) e o fio preto ao GND.',
-      moduleNoteTitle: 'Como funciona o botão no pino 2',
+        'Os 6 conectores Dupont mantêm os 3 pinos (S / V / G) sem fio no centro: o fio branco conecta-se ao pino amarelo Sinal (GPIO 12, 14, 27, 33, 32 para LEDs e GPIO 13 para o botão) e o fio preto ao GND.',
+      moduleNoteTitle: 'Como funciona o botão no pino 13',
       moduleNoteBody:
-        'Ligado com fio branco em GPIO 2 (pino amarelo) e preto no GND, cada clique incrementa a variável mode de 1 a 10 para escolher o efeito luminoso ativo.',
+        'Ligado com fio branco em GPIO 13 (pino amarelo) e preto no GND, cada clique incrementa a variável mode de 1 a 10 para escolher o efeito luminoso ativo.',
       polarityTitle: 'Conector Dupont 3 pinos (Branco / Vazio / Preto)',
       anodeLabel: 'Pino 1 · Fio branco → Pino amarelo (Sinal S / GPIO)',
-      anodeDesc: 'Aciona cada LED (digital ou PWM 0–1023) ou lê o botão no pino 2.',
+      anodeDesc: 'Aciona cada LED (digital ou PWM 0–1023) ou lê o botão no pino 13.',
       cathodeLabel: 'Pino 2 (sem fio / NC) · Pino 3 · Fio preto → GND (G)',
       cathodeDesc: 'Pino central livre; fio preto ligado ao terra comum (0 V).',
-      tableTitle: 'Tabela de ligação — 5 LEDs + Botão Pino 2',
+      tableTitle: 'Tabela de ligação — 5 LEDs + Botão Pino 13',
       colWire: 'Cabo Dupont (3 pinos)',
       colLed: 'Componente',
       colPin: 'Pino 1 · Branco (Amarelo)',
@@ -836,7 +836,7 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       wireLabel: (idx) => `Cabo 3 pinos #${idx}`,
       buttonRowLabel: 'Botão de pressão',
       commonGndRow: 'Resumo da ligação',
-      commonGndDetail: '6 fios brancos nos pinos amarelos (GPIO 13, 12, 14, 27, 28 e 2) · 6 fios pretos no GND · centro NC',
+      commonGndDetail: '6 fios brancos nos pinos amarelos (GPIO 12, 14, 27, 33, 32 e 13) · 6 fios pretos no GND · centro NC',
       boardTipsTitle: 'Observações específicas da placa',
       gndPinsLabel: 'Pinos amarelos e GND:',
       cautionLabel: 'Cuidado de hardware:',
@@ -845,18 +845,18 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       checklistSteps: [
         'Desconectar o USB do ESP32 antes de ligar os 5 LEDs e o botão.',
         'Conferir se cada fio branco está no pino amarelo (S) e cada preto no GND (G), sem fio no centro.',
-        'Confirmar a ordem dos 5 LEDs: Vermelho (13), Amarelo (12), Verde (14), Azul (27), Branco (28).',
-        'Verificar o botão no Pino 2 (fio branco no pino amarelo 2, fio preto no GND).',
-        'Reconectar o USB, clicar em "Abrir no MicroBlocks" e apertar o Pino 2 para testar os modos 1 a 10.',
+        'Confirmar a ordem dos 5 LEDs: Vermelho (12), Amarelo (14), Verde (27), Azul (33), Branco (32).',
+        'Verificar o botão no Pino 13 (fio branco no pino amarelo 13, fio preto no GND).',
+        'Reconectar o USB, clicar em "Abrir no MicroBlocks" e apertar o Pino 13 para testar os modos 1 a 10.',
       ],
       goToSimulator: 'Voltar ao simulador',
       boardTips: {
         esp32: {
           pinoutNote:
-            'Na placa expansora ESP32 ligue os 5 LEDs nas colunas GPIO 13, 12, 14, 27 e 28, e o botão em GPIO 2 (fio branco na fileira amarela, fio preto na fileira preta GND).',
+            'Na placa expansora ESP32 ligue os 5 LEDs nas colunas GPIO 12, 14, 27, 33 e 32, e o botão em GPIO 13 (fio branco na fileira amarela, fio preto na fileira preta GND).',
           gndPins: 'Fileira preta GND (G) comum a todas as colunas de 3 pinos',
           caution:
-            'Evite GPIO 34, 35, 36 e 39 (somente entrada) e GPIO 6–11 (memória flash). GPIO 13, 12, 14, 27 e 28 suportam PWM perfeitamente.',
+            'Evite GPIO 34, 35, 36 e 39 (somente entrada) e GPIO 6–11 (memória flash). GPIO 12, 14, 27, 33 e 32 suportam PWM perfeitamente.',
         },
         pico: {
           pinoutNote:
@@ -1005,26 +1005,26 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       ],
     },
     wiring: {
-      kicker: 'QliiC Lab · ESP32-Aufbau · 5 LEDs + Taster Pin 2 · Weiße & Schwarze Dupont-Kabel',
-      title: 'Aufbauanleitung — 5 LEDs (13, 12, 14, 27, 28) & Taster (Pin 2)',
+      kicker: 'QliiC Lab · ESP32-Aufbau · 5 LEDs + Taster Pin 13 · Weiße & Schwarze Dupont-Kabel',
+      title: 'Aufbauanleitung — 5 LEDs (12, 14, 27, 33, 32) & Taster (Pin 13)',
       subtitle:
         'Jede LED (Rot, Gelb, Grün, Blau, Weiß) und der Taster werden per 3-Pin-Dupont-Stecker mit dem ESP32 verbunden: weiße Ader am gelben Pin (S), Mitte frei (NC) und schwarze Ader an GND (G).',
       boardSelectLabel: 'Ausgewähltes Board:',
-      diagramTitle: 'ESP32-Schaltplan — 5 LEDs + Taster Pin 2 (Weiß auf Gelb, Schwarz auf GND)',
+      diagramTitle: 'ESP32-Schaltplan — 5 LEDs + Taster Pin 13 (Weiß auf Gelb, Schwarz auf GND)',
       diagramSubtitle:
         '3-Pin-Dupont-Stecker ohne mittlere Ader: weiße Ader am gelben Signal-Pin S (GPIO) und schwarze Ader an GND (G).',
       ribbonTitle: 'Dupont-Farbcode: Weiß auf gelbem Pin · Schwarz auf GND',
       ribbonExplanation:
-        'Alle 6 Dupont-Stecker behalten das 3-Pin-Gehäuse (S / V / G) ohne mittlere Ader: die weiße Ader kommt auf den gelben Signal-Pin (GPIO 13, 12, 14, 27, 28 für LEDs und GPIO 2 für den Taster) und die schwarze Ader auf GND.',
-      moduleNoteTitle: 'Funktion des Tasters an Pin 2',
+        'Alle 6 Dupont-Stecker behalten das 3-Pin-Gehäuse (S / V / G) ohne mittlere Ader: die weiße Ader kommt auf den gelben Signal-Pin (GPIO 12, 14, 27, 33, 32 für LEDs und GPIO 13 für den Taster) und die schwarze Ader auf GND.',
+      moduleNoteTitle: 'Funktion des Tasters an Pin 13',
       moduleNoteBody:
-        'Mit weißer Ader an GPIO 2 (gelber Pin) und schwarzer Ader an GND zählt jeder Tastendruck die Variable mode von 1 bis 10 hoch und wählt so den aktiven Lichteffekt.',
+        'Mit weißer Ader an GPIO 13 (gelber Pin) und schwarzer Ader an GND zählt jeder Tastendruck die Variable mode von 1 bis 10 hoch und wählt so den aktiven Lichteffekt.',
       polarityTitle: '3-Pin-Dupont-Stecker (Weiß / Frei / Schwarz)',
       anodeLabel: 'Pin 1 · Weiße Ader → Gelber Pin (Signal S / GPIO)',
-      anodeDesc: 'Steuert jede LED (digital oder PWM 0–1023) oder liest den Taster an Pin 2.',
+      anodeDesc: 'Steuert jede LED (digital oder PWM 0–1023) oder liest den Taster an Pin 13.',
       cathodeLabel: 'Pin 2 (ohne Ader / NC) · Pin 3 · Schwarze Ader → GND (G)',
       cathodeDesc: 'Mittlerer Pin bleibt leer; schwarze Ader führt zur gemeinsamen Masse (0 V).',
-      tableTitle: 'Anschlusstabelle — 5 LEDs + Taster Pin 2',
+      tableTitle: 'Anschlusstabelle — 5 LEDs + Taster Pin 13',
       colWire: 'Dupont-Kabel (3 Pins)',
       colLed: 'Bauteil',
       colPin: 'Pin 1 · Weiß (Gelb)',
@@ -1033,7 +1033,7 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       wireLabel: (idx) => `3-Pin-Kabel #${idx}`,
       buttonRowLabel: 'Drucktaster',
       commonGndRow: 'Verdrahtungshinweis',
-      commonGndDetail: '6 weiße Adern an gelben Pins (GPIO 13, 12, 14, 27, 28 & 2) · 6 schwarze Adern an GND · Mitte NC',
+      commonGndDetail: '6 weiße Adern an gelben Pins (GPIO 12, 14, 27, 33, 32 & 13) · 6 schwarze Adern an GND · Mitte NC',
       boardTipsTitle: 'Board-spezifische Hinweise',
       gndPinsLabel: 'Gelbe Pins & GND:',
       cautionLabel: 'Hardware-Hinweis:',
@@ -1042,18 +1042,18 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       checklistSteps: [
         'USB-Kabel vom ESP32 trennen, bevor die 5 LEDs und der Taster gesteckt werden.',
         'Prüfen, dass jede weiße Ader am gelben Pin (S) und jede schwarze Ader an GND (G) liegt (Mitte frei).',
-        'Reihenfolge der 5 LEDs prüfen: Rot (13), Gelb (12), Grün (14), Blau (27), Weiß (28).',
-        'Taster an Pin 2 prüfen (weiße Ader auf gelbem Pin 2, schwarze Ader auf GND).',
-        'USB einstecken, auf „In MicroBlocks öffnen“ klicken und mit Pin 2 durch die Modi 1 bis 10 schalten.',
+        'Reihenfolge der 5 LEDs prüfen: Rot (12), Gelb (14), Grün (27), Blau (33), Weiß (32).',
+        'Taster an Pin 13 prüfen (weiße Ader auf gelbem Pin 13, schwarze Ader auf GND).',
+        'USB einstecken, auf „In MicroBlocks öffnen“ klicken und mit Pin 13 durch die Modi 1 bis 10 schalten.',
       ],
       goToSimulator: 'Zurück zum Simulator',
       boardTips: {
         esp32: {
           pinoutNote:
-            'Stecke auf deinem ESP32-Erweiterungsboard die 5 LEDs auf GPIO 13, 12, 14, 27 und 28 sowie den Taster auf GPIO 2 (weiße Ader auf gelber Reihe, schwarze Ader auf schwarzer GND-Reihe).',
+            'Stecke auf deinem ESP32-Erweiterungsboard die 5 LEDs auf GPIO 12, 14, 27, 33 und 32 sowie den Taster auf GPIO 13 (weiße Ader auf gelber Reihe, schwarze Ader auf schwarzer GND-Reihe).',
           gndPins: 'Schwarze GND-Reihe (G) gemeinsam für alle 3-Pin-Spalten',
           caution:
-            'Meide GPIO 34, 35, 36 und 39 (nur Eingang) sowie GPIO 6–11 (interner Flash). GPIO 13, 12, 14, 27 und 28 unterstützen Hardware-PWM problemlos.',
+            'Meide GPIO 34, 35, 36 und 39 (nur Eingang) sowie GPIO 6–11 (interner Flash). GPIO 12, 14, 27, 33 und 32 unterstützen Hardware-PWM problemlos.',
         },
         pico: {
           pinoutNote:
@@ -1202,26 +1202,26 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       ],
     },
     wiring: {
-      kicker: 'QliiC Lab · توصيل ESP32 · 5 مصابيح LED + زر الطرف 2 · أسلاك Dupont أبيض وأسود',
-      title: 'دليل التركيب — 5 مصابيح LED (13، 12، 14، 27، 28) والزر (الطرف 2)',
+      kicker: 'QliiC Lab · توصيل ESP32 · 5 مصابيح LED + زر الطرف 13 · أسلاك Dupont أبيض وأسود',
+      title: 'دليل التركيب — 5 مصابيح LED (12، 14، 27، 33، 32) والزر (الطرف 13)',
       subtitle:
         'يُوصل كل مصباح LED (أحمر، أصفر، أخضر، أزرق، أبيض) والزر الضاغط بلوحة ESP32 عبر موصّل Dupont ثلاثي الأطراف: السلك الأبيض على الطرف الأصفر (S)، الوسط فارغ (NC)، والسلك الأسود على GND (G).',
       boardSelectLabel: 'اللوحة المختارة:',
-      diagramTitle: 'مخطط ESP32 — 5 مصابيح + زر الطرف 2 (سلك أبيض على الأصفر وأسود على GND)',
+      diagramTitle: 'مخطط ESP32 — 5 مصابيح + زر الطرف 13 (سلك أبيض على الأصفر وأسود على GND)',
       diagramSubtitle:
         'موصّلات Dupont ثلاثية الأطراف دون سلك أوسط: السلك الأبيض على الطرف الأصفر S (GPIO) والسلك الأسود على GND (G).',
       ribbonTitle: 'دليل ألوان Dupont: أبيض على الطرف الأصفر · أسود على GND',
       ribbonExplanation:
-        'تحافظ الموصّلات الستة على أطرافها الثلاثة (S / V / G) دون سلك في المنتصف: يتصل السلك الأبيض بالطرف الأصفر للإشارة (GPIO 13 و 12 و 14 و 27 و 28 للمصابيح و GPIO 2 للزر) والسلك الأسود بالأرضي GND.',
-      moduleNoteTitle: 'مبدأ عمل الزر على الطرف 2',
+        'تحافظ الموصّلات الستة على أطرافها الثلاثة (S / V / G) دون سلك في المنتصف: يتصل السلك الأبيض بالطرف الأصفر للإشارة (GPIO 12 و 14 و 27 و 33 و 32 للمصابيح و GPIO 13 للزر) والسلك الأسود بالأرضي GND.',
+      moduleNoteTitle: 'مبدأ عمل الزر على الطرف 13',
       moduleNoteBody:
-        'عند الضغط على الزر الموصول بالطرف 2 (سلك أبيض على الطرف الأصفر وأسود على GND)، يزداد المتغير mode من 1 إلى 10 لاختيار نمط الإضاءة النشط.',
+        'عند الضغط على الزر الموصول بالطرف 13 (سلك أبيض على الطرف الأصفر وأسود على GND)، يزداد المتغير mode من 1 إلى 10 لاختيار نمط الإضاءة النشط.',
       polarityTitle: 'موصّل Dupont ثلاثي الأطراف (أبيض / فارغ / أسود)',
       anodeLabel: 'الطرف 1 · سلك أبيض ← الطرف الأصفر (إشارة S / GPIO)',
-      anodeDesc: 'يتحكم في كل مصباح LED (رقمي أو PWM) أو يقرأ حالة الزر على الطرف 2.',
+      anodeDesc: 'يتحكم في كل مصباح LED (رقمي أو PWM) أو يقرأ حالة الزر على الطرف 13.',
       cathodeLabel: 'الطرف 2 (دون سلك / NC) · الطرف 3 · سلك أسود ← GND (G)',
       cathodeDesc: 'الطرف الأوسط فارغ، والسلك الأسود متصل بالأرضي المشترك (0 V).',
-      tableTitle: 'جدول التوصيل — 5 مصابيح LED + زر الطرف 2',
+      tableTitle: 'جدول التوصيل — 5 مصابيح LED + زر الطرف 13',
       colWire: 'كابل Dupont (3 أطراف)',
       colLed: 'المكوّن',
       colPin: 'الطرف 1 · أبيض (أصفر)',
@@ -1230,7 +1230,7 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       wireLabel: (idx) => `كابل 3 أطراف #${idx}`,
       buttonRowLabel: 'زر ضاغط',
       commonGndRow: 'ملخص التوصيل',
-      commonGndDetail: '6 أسلاك بيضاء على الأطراف الصفراء (GPIO 13 و 12 و 14 و 27 و 28 و 2) · 6 أسلاك سوداء على GND · الوسط NC',
+      commonGndDetail: '6 أسلاك بيضاء على الأطراف الصفراء (GPIO 12 و 14 و 27 و 33 و 32 و 13) · 6 أسلاك سوداء على GND · الوسط NC',
       boardTipsTitle: 'ملاحظات خاصة بهذه اللوحة',
       gndPinsLabel: 'الأطراف الصفراء و GND:',
       cautionLabel: 'تنبيه عتادي:',
@@ -1239,18 +1239,18 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
       checklistSteps: [
         'فصل كابل USB عن لوحة ESP32 قبل توصيل المصابيح الخمسة والزر.',
         'التحقق من وضع كل سلك أبيض على الطرف الأصفر (S) وكل سلك أسود على GND (G) دون سلك أوسط.',
-        'مراجعة ترتيب المصابيح الخمسة: أحمر (13)، أصفر (12)، أخضر (14)، أزرق (27)، أبيض (28).',
-        'التحقق من توصيل الزر الضاغط على الطرف 2 (أبيض على الأصفر 2 وأسود على GND).',
+        'مراجعة ترتيب المصابيح الخمسة: أحمر (12)، أصفر (14)، أخضر (27)، أزرق (33)، أبيض (32).',
+        'التحقق من توصيل الزر الضاغط على الطرف 13 (أبيض على الأصفر 13 وأسود على GND).',
         'إعادة توصيل USB والضغط على «فتح في MicroBlocks» وتجربة الزر للتنقل بين الأوضاع 1 إلى 10.',
       ],
       goToSimulator: 'العودة إلى المحاكي',
       boardTips: {
         esp32: {
           pinoutNote:
-            'على لوحة توسعة ESP32، وصّل المصابيح الخمسة بالأعمدة GPIO 13 و 12 و 14 و 27 و 28، والزر بالعمود GPIO 2 (السلك الأبيض على الصف الأصفر والأسود على صف GND الأسود).',
+            'على لوحة توسعة ESP32، وصّل المصابيح الخمسة بالأعمدة GPIO 12 و 14 و 27 و 33 و 32، والزر بالعمود GPIO 13 (السلك الأبيض على الصف الأصفر والأسود على صف GND الأسود).',
           gndPins: 'صف GND الأسود (G) المشترك لكل الأعمدة ثلاثية الأطراف',
           caution:
-            'تجنّب الأطراف 34 و 35 و 36 و 39 (إدخال فقط) وكذلك 6 إلى 11 (ذاكرة الفلاش). الأطراف 13 و 12 و 14 و 27 و 28 تدعم PWM العتادي بكفاءة.',
+            'تجنّب الأطراف 34 و 35 و 36 و 39 (إدخال فقط) وكذلك 6 إلى 11 (ذاكرة الفلاش). الأطراف 12 و 14 و 27 و 33 و 32 تدعم PWM العتادي بكفاءة.',
         },
         pico: {
           pinoutNote:
