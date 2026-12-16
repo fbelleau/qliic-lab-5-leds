@@ -35,9 +35,9 @@ const CATEGORY_STYLES: Record<
     spine: 'bg-[#E09B13]',
   },
   customHat: {
-    bg: 'bg-[#6B4BA8]',
-    border: 'border-[#523787]',
-    spine: 'bg-[#6B4BA8]',
+    bg: 'bg-[#558BD4]',
+    border: 'border-[#3C6FB3]',
+    spine: 'bg-[#558BD4]',
   },
   control: {
     bg: 'bg-[#E09B13]',
@@ -55,9 +55,9 @@ const CATEGORY_STYLES: Record<
     spine: 'bg-[#E06D14]',
   },
   custom: {
-    bg: 'bg-[#6B4BA8]',
-    border: 'border-[#523787]',
-    spine: 'bg-[#6B4BA8]',
+    bg: 'bg-[#558BD4]',
+    border: 'border-[#3C6FB3]',
+    spine: 'bg-[#558BD4]',
   },
 };
 
@@ -66,7 +66,7 @@ const MICROBLOCKS_PALETTE_LEGEND = [
   { label: 'Broches', color: '#19828C' },
   { label: 'Variables', color: '#E06D14' },
   { label: 'Opérateurs', color: '#49A82C' },
-  { label: 'Mes blocs', color: '#6B4BA8' },
+  { label: 'Mes blocs', color: '#558BD4' },
 ];
 
 function PinReadReporter({ pin, pullup }: { pin: string; pullup: boolean }) {
