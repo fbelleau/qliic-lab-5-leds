@@ -62,7 +62,7 @@ export function WiringGuidePage({
       {/* Page Header + Board Switcher */}
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-3xl">
-          <p className="text-xs font-medium text-slate-500">{w.kicker}</p>
+          <p className="text-xs font-medium text-teal-800">{w.kicker}</p>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">
             {w.title}
           </h1>
@@ -626,12 +626,12 @@ export function WiringGuidePage({
                   </td>
                 </tr>
               ))}
-              {/* Row 6: Push Button on Pin 2 */}
-              <tr className="bg-blue-50/40 hover:bg-blue-50/70">
-                <td className="py-3.5 px-6 font-medium text-blue-900">
+              {/* Row 6: Push Button on Pin 13 */}
+              <tr className="bg-teal-50/40 hover:bg-teal-50/70">
+                <td className="py-3.5 px-6 font-medium text-teal-900">
                   {w.wireLabel(6)}
                 </td>
-                <td className="py-3.5 px-4 font-medium text-blue-900">
+                <td className="py-3.5 px-4 font-medium text-teal-900">
                   {w.buttonRowLabel} (mode 1→10)
                 </td>
                 <td className="py-3.5 px-4 font-mono font-semibold text-amber-800" dir="ltr">
@@ -687,7 +687,7 @@ export function WiringGuidePage({
               href={microblocksUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>{t.scriptPanel.openInMicroBlocks}</span>
@@ -699,7 +699,7 @@ export function WiringGuidePage({
           <div className="space-y-4">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="text-lg font-bold text-slate-900">{w.checklistTitle}</h2>
-              <span className="text-xs font-mono font-semibold text-blue-700">
+              <span className="text-xs font-mono font-semibold text-teal-700">
                 {w.checklistProgress(completedCount, w.checklistSteps.length)}
               </span>
             </div>
@@ -716,7 +716,7 @@ export function WiringGuidePage({
                       className="w-full text-start flex items-start gap-3 py-1.5 rounded-md hover:bg-slate-50 transition-colors cursor-pointer"
                     >
                       {isDone ? (
-                        <CheckSquare className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+                        <CheckSquare className="w-4 h-4 text-teal-700 shrink-0 mt-0.5" />
                       ) : (
                         <Square className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
                       )}

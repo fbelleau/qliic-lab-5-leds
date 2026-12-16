@@ -696,7 +696,7 @@ export function BreadboardSimulator({
             <button
               type="button"
               onClick={onTogglePlay}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
             >
               {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
               <span>{isPlaying ? t.simulator.pause : t.simulator.play}</span>
@@ -705,9 +705,9 @@ export function BreadboardSimulator({
             <button
               type="button"
               onClick={triggerButtonPress}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-blue-800 bg-blue-50 border border-blue-300 hover:bg-blue-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-teal-800 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
             >
-              <CircleDot className="w-4 h-4 text-blue-700" />
+              <CircleDot className="w-4 h-4 text-teal-700" />
               <span>
                 {t.simulator.buttonPressLabel} · mode {activeMode}/10
               </span>
@@ -716,7 +716,7 @@ export function BreadboardSimulator({
             <button
               type="button"
               onClick={onStepForward}
-              className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
             >
               <SkipForward className="w-4 h-4" />
               <span>{t.simulator.stepForward}</span>
@@ -725,7 +725,7 @@ export function BreadboardSimulator({
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
             >
               <RotateCcw className="w-4 h-4" />
               <span>{t.simulator.reset}</span>
@@ -800,7 +800,7 @@ export function BreadboardSimulator({
                         title={`#${step.index + 1} · LED ${ledIdx + 1}: ${pwmVal}/${PWM_MAX} (${Math.round(ratio * 100)}%)`}
                         className={`h-7 rounded-xs flex items-end justify-center p-0.5 transition-colors cursor-pointer ${
                           isCurrent
-                            ? 'ring-2 ring-blue-600 ring-offset-1 bg-blue-50'
+                            ? 'ring-2 ring-teal-600 ring-offset-1 bg-teal-50'
                             : 'hover:bg-slate-100'
                         }`}
                       >
@@ -835,7 +835,7 @@ export function BreadboardSimulator({
                   <span
                     key={step.index}
                     className={`text-[10px] text-center font-mono ${
-                      isCurrent ? 'font-bold text-blue-700' : 'text-slate-400'
+                      isCurrent ? 'font-bold text-teal-700' : 'text-slate-400'
                     }`}
                   >
                     {step.index + 1}

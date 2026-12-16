@@ -442,7 +442,7 @@ export function ScriptCodePanel({
             href={microblocksUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-600 rounded-md transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-600 rounded-md transition-colors whitespace-nowrap shrink-0"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>{t.scriptPanel.openInMicroBlocks}</span>

@@ -23,7 +23,7 @@ export function PedagogicalGuidePage({
     <div className="space-y-10">
       {/* Page Header */}
       <div className="max-w-3xl">
-        <p className="text-xs font-medium text-slate-500">{p.kicker}</p>
+        <p className="text-xs font-medium text-teal-800">{p.kicker}</p>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1">
           {p.title}
         </h1>
@@ -43,7 +43,7 @@ export function PedagogicalGuidePage({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 pt-2 border-t border-slate-100">
           {p.objectives.map((obj) => (
             <div key={obj.num} className="space-y-1.5">
-              <p className="text-xs font-mono font-semibold text-blue-700">{obj.num}</p>
+              <p className="text-xs font-mono font-semibold text-teal-700">{obj.num}</p>
               <h3 className="text-base font-bold text-slate-900">{obj.title}</h3>
               <p className="text-sm text-slate-600 leading-relaxed">{obj.detail}</p>
             </div>
@@ -67,7 +67,7 @@ export function PedagogicalGuidePage({
               <ul className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
                 {group.items.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
-                    <span className="font-mono text-xs font-semibold text-blue-700 mt-0.5 shrink-0">
+                    <span className="font-mono text-xs font-semibold text-teal-700 mt-0.5 shrink-0">
                       0{idx + 1}.
                     </span>
                     <span>{item}</span>
@@ -95,7 +95,7 @@ export function PedagogicalGuidePage({
               <div key={q.num} className="p-6 sm:px-8 space-y-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="text-xs font-medium text-slate-500">
-                    <span className="font-mono font-semibold text-blue-700">Q{q.num}</span>
+                    <span className="font-mono font-semibold text-teal-700">Q{q.num}</span>
                     <span aria-hidden="true"> · </span>
                     <span>{q.level}</span>
                   </p>
@@ -129,7 +129,7 @@ export function PedagogicalGuidePage({
                     <button
                       type="button"
                       onClick={() => onOpenProcedureInStudio(q.relatedProcedureId!)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:text-teal-900 transition-colors cursor-pointer"
                     >
                       <Play className="w-3 h-3" />
                       <span>{p.tryInStudio}</span>

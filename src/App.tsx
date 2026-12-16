@@ -242,23 +242,23 @@ export default function App() {
   return (
     <div
       dir={localeMeta.dir}
-      className="min-h-screen flex flex-col bg-[#F7F9FB] text-slate-900"
+      className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900"
     >
-      {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200">
-        <div className="max-w-[1360px] mx-auto px-6 h-16 flex items-center justify-between gap-6">
+      {/* Top Bar matching qliic-jukebox */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 lg:gap-8">
           <button
             type="button"
             onClick={() => handleNavigate('studio')}
-            className="text-base sm:text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 truncate max-w-[230px] sm:max-w-none cursor-pointer"
+            className="text-base sm:text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 truncate max-w-[180px] sm:max-w-none hover:text-teal-700 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 rounded"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             QliiC Lab :: Jeu de lumières avec 5 LEDs
           </button>
 
           <nav
-            aria-label="Navigation"
-            className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600"
+            aria-label="Primary navigation"
+            className="hidden lg:flex items-center gap-6"
           >
             {navItems.map((item) => {
               const isCurrent = activePage === item.id;
@@ -268,87 +268,89 @@ export default function App() {
                   type="button"
                   onClick={() => handleNavigate(item.id)}
                   aria-current={isCurrent ? 'page' : undefined}
-                  className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 ${
+                  className={`relative py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 rounded ${
                     isCurrent
-                      ? 'text-blue-700 border-blue-700 font-semibold'
-                      : 'text-slate-600 border-transparent hover:text-slate-900 hover:border-slate-300'
+                      ? 'text-teal-800 font-semibold'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {item.label}
+                  {isCurrent && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-[13px] h-0.5 bg-teal-700"
+                    />
+                  )}
                 </button>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <label className="relative flex items-center">
+              <span className="sr-only">{t.hero.languageLabel}</span>
+              <Globe
+                aria-hidden="true"
+                className="w-4 h-4 text-slate-500 absolute start-2.5 pointer-events-none"
+              />
+              <select
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as Locale)}
+                aria-label={t.hero.languageLabel}
+                className="appearance-none bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs font-semibold rounded-lg ps-8 pe-7 py-2 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-teal-700"
+              >
+                {LOCALE_OPTIONS.map((opt) => (
+                  <option key={opt.id} value={opt.id}>
+                    {opt.shortLabel} · {opt.nativeLabel}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                aria-hidden="true"
+                className="w-3.5 h-3.5 text-slate-500 absolute end-2 pointer-events-none"
+              />
+            </label>
+
             <a
               href={completeMicroBlocksUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
             >
-              <ExternalLink className="w-3.5 h-3.5" />
-              <span>{t.scriptPanel.openInMicroBlocks}</span>
+              <span className="hidden sm:inline">{t.scriptPanel.openInMicroBlocks}</span>
+              <span className="sm:hidden">MicroBlocks</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </a>
           </div>
         </div>
-      </header>
 
-      {/* Main Content */}
-      <main className="flex-1 max-w-[1360px] w-full mx-auto px-6 py-8 space-y-8">
-        {/* Compact Page Navigation (tablet/mobile) + Hardware Summary + 6-Language Switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div
-            role="group"
-            aria-label="Navigation"
-            className="flex lg:hidden items-center p-1 bg-slate-200/70 rounded-lg"
-          >
-            {navItems.map((item) => (
+        <nav
+          aria-label="Mobile navigation"
+          className="flex lg:hidden items-center justify-around border-t border-slate-100 px-2 bg-white"
+        >
+          {navItems.map((item) => {
+            const isCurrent = activePage === item.id;
+            return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleNavigate(item.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  activePage === item.id
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                aria-current={isCurrent ? 'page' : undefined}
+                className={`py-2 px-2 text-xs font-medium whitespace-nowrap truncate transition-colors border-b-2 cursor-pointer ${
+                  isCurrent
+                    ? 'text-teal-800 border-teal-700 font-semibold'
+                    : 'text-slate-600 border-transparent'
                 }`}
               >
                 {item.label}
               </button>
-            ))}
-          </div>
+            );
+          })}
+        </nav>
+      </header>
 
-          <div className="hidden lg:block text-xs text-slate-500">
-            {board.name} · LEDs GPIO {pins.join(', ')} · BTN Pin {buttonPin} · mode = {activeMode}/10 · {delayMs} ms
-          </div>
-
-          {/* 6-Language Dropdown (FR / EN / ES / PT / DE / AR) */}
-          <label className="relative flex items-center shrink-0">
-            <span className="sr-only">{t.hero.languageLabel}</span>
-            <Globe
-              aria-hidden="true"
-              className="w-4 h-4 text-slate-500 absolute start-2.5 pointer-events-none"
-            />
-            <select
-              value={locale}
-              onChange={(e) => setLocale(e.target.value as Locale)}
-              aria-label={t.hero.languageLabel}
-              className="appearance-none bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold rounded-lg ps-8 pe-7 py-2 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-blue-700"
-            >
-              {LOCALE_OPTIONS.map((opt) => (
-                <option key={opt.id} value={opt.id}>
-                  {opt.shortLabel} · {opt.nativeLabel}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              aria-hidden="true"
-              className="w-3.5 h-3.5 text-slate-500 absolute end-2 pointer-events-none"
-            />
-          </label>
-        </div>
-
+      {/* Main Content */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
         {/* PAGE 1: STUDIO & SIMULATEUR */}
         {activePage === 'studio' && (
           <div className="space-y-8">
@@ -357,10 +359,10 @@ export default function App() {
               className="bg-white border border-slate-200 rounded-xl p-6 sm:p-7 space-y-5"
             >
               <div className="max-w-3xl">
-                <p className="text-xs font-medium text-slate-500">{t.hero.kicker}</p>
+                <p className="text-xs font-medium text-teal-800">{t.hero.kicker}</p>
                 <h1
                   id="studio-hero-title"
-                  className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1 text-balance"
+                  className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-1.5"
                 >
                   {t.hero.title}
                 </h1>
@@ -368,7 +370,7 @@ export default function App() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-5 border-t border-slate-100">
                 <div className="space-y-1.5">
-                  <h2 className="text-sm font-semibold text-slate-900">
+                  <h2 className="text-sm font-bold text-slate-900">
                     01. {t.hero.intro.projectTitle}
                   </h2>
                   <p className="text-sm text-slate-600 leading-relaxed">
@@ -377,7 +379,7 @@ export default function App() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <h2 className="text-sm font-semibold text-slate-900">
+                  <h2 className="text-sm font-bold text-slate-900">
                     02. {t.hero.intro.wiringTitle}
                   </h2>
                   <p className="text-sm text-slate-600 leading-relaxed">
@@ -386,7 +388,7 @@ export default function App() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <h2 className="text-sm font-semibold text-slate-900">
+                  <h2 className="text-sm font-bold text-slate-900">
                     03. {t.hero.intro.experimentTitle}
                   </h2>
                   <p className="text-sm text-slate-600 leading-relaxed">
@@ -396,13 +398,13 @@ export default function App() {
               </div>
 
               <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-sm font-medium text-blue-900 max-w-3xl leading-relaxed">
+                <p className="text-sm font-medium text-teal-800 max-w-3xl leading-relaxed">
                   {t.hero.intro.motivation}
                 </p>
                 <button
                   type="button"
                   onClick={() => handleNavigate('wiring')}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:text-teal-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 rounded"
                 >
                   <span>{t.hero.intro.viewWiringLink}</span>
                   <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
@@ -502,15 +504,15 @@ export default function App() {
                         type="button"
                         onClick={() => handleSelectProcedure(proc.id)}
                         aria-pressed={isActive}
-                        className={`w-full text-start px-6 py-3.5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-blue-700 ${
-                          isActive ? 'bg-blue-50/70' : 'hover:bg-slate-50'
+                        className={`w-full text-start px-6 py-3.5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-teal-700 ${
+                          isActive ? 'bg-teal-50/60' : 'hover:bg-slate-50'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-4">
                           <div className="min-w-0">
                             <span
                               className={`text-sm font-semibold block ${
-                                isActive ? 'text-blue-800' : 'text-slate-900'
+                                isActive ? 'text-teal-800' : 'text-slate-900'
                               }`}
                             >
                               mode {proc.modeNumber} · {copy.title}
@@ -582,7 +584,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleResetPins}
-                      className="text-xs font-medium text-blue-700 hover:text-blue-900 underline underline-offset-2 whitespace-nowrap shrink-0 cursor-pointer"
+                      className="text-xs font-medium text-teal-700 hover:text-teal-900 underline underline-offset-2 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       {t.proceduresPanel.defaultPinsBtn(board.defaultPins.join(','))}
                     </button>
@@ -628,13 +630,13 @@ export default function App() {
                           value={pins[idx]}
                           onChange={(e) => handlePinChange(idx, e.target.value)}
                           dir="ltr"
-                          className="w-full px-2.5 py-1.5 text-sm font-mono bg-white border border-slate-300 rounded-md text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+                          className="w-full px-2.5 py-1.5 text-sm font-mono bg-white border border-slate-300 rounded-md text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600"
                         />
                         <select
                           aria-label={`LED ${idx + 1}`}
                           value={ledColors[idx]}
                           onChange={(e) => handleColorChange(idx, e.target.value as LedColorId)}
-                          className="w-full px-2 py-1 text-xs bg-white border border-slate-300 rounded-md text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                          className="w-full px-2 py-1 text-xs bg-white border border-slate-300 rounded-md text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-600"
                         >
                           {LED_COLOR_LIST.map((col) => (
                             <option key={col.id} value={col.id}>
@@ -649,7 +651,7 @@ export default function App() {
                     <div className="space-y-1.5">
                       <label
                         htmlFor="button-pin-input"
-                        className="block text-xs font-semibold text-blue-800"
+                        className="block text-xs font-semibold text-teal-800"
                       >
                         {t.proceduresPanel.buttonPinLabel}
                       </label>
@@ -661,9 +663,9 @@ export default function App() {
                         value={buttonPin}
                         onChange={(e) => handleButtonPinChange(e.target.value)}
                         dir="ltr"
-                        className="w-full px-2.5 py-1.5 text-sm font-mono bg-blue-50/70 border border-blue-300 rounded-md text-blue-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+                        className="w-full px-2.5 py-1.5 text-sm font-mono bg-teal-50/70 border border-teal-300 rounded-md text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600"
                       />
-                      <p className="text-[11px] font-mono text-blue-700 leading-tight pt-0.5">
+                      <p className="text-[11px] font-mono text-teal-700 leading-tight pt-0.5">
                         mode : 1 → 10
                       </p>
                     </div>
@@ -755,9 +757,9 @@ export default function App() {
         )}
       </main>
 
-      {/* Quiet Footer */}
-      <footer className="border-t border-slate-200 bg-white mt-12">
-        <div className="max-w-[1360px] mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+      {/* Quiet Footer matching qliic-jukebox */}
+      <footer className="border-t border-slate-200 bg-white mt-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <span>{t.footer.left}</span>
           <span>{t.footer.right}</span>
         </div>

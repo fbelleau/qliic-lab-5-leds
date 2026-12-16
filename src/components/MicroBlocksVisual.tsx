@@ -203,7 +203,7 @@ function BlockNode({
       <div className="flex flex-col items-start w-full">
         <div
           className={`px-3 py-1.5 rounded-t-md rounded-br-md border ${style.bg} ${style.border} ${
-            isHighlighted ? 'ring-2 ring-blue-500 ring-offset-1' : ''
+            isHighlighted ? 'ring-2 ring-teal-600 ring-offset-1' : ''
           }`}
         >
           {renderSegments(block.segments)}
@@ -231,7 +231,7 @@ function BlockNode({
     <div
       className={`px-3 py-1.5 rounded-md border transition-transform duration-150 ${style.bg} ${style.border} ${
         isHighlighted
-          ? 'ring-2 ring-blue-600 ring-offset-2 translate-x-1 shadow-sm'
+          ? 'ring-2 ring-teal-600 ring-offset-2 translate-x-1 shadow-sm'
           : ''
       }`}
     >
@@ -427,7 +427,7 @@ export function MicroBlocksVisual({
                       <button
                         type="button"
                         onClick={() => onSelectProcedure(proc.id)}
-                        className="text-xs font-medium text-blue-700 hover:text-blue-900 underline underline-offset-2 cursor-pointer"
+                        className="text-xs font-medium text-teal-700 hover:text-teal-900 underline underline-offset-2 cursor-pointer"
                       >
                         {t.blocks.testInSim}
                       </button>
