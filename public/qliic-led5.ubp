@@ -1,179 +1,25 @@
-module main
-author 'QliiC Lab'
-version 1 0
-description 'QliiC Lab :: Jeu de lumières 5 LEDs (10 modes par bouton Pin 13) (ESP32 DevKit · LEDs 12, 14, 27, 33, 32 · BTN 13)'
-variables pin1 pin2 pin3 pin4 pin5 pinBouton mode delai cycles
+GP Scripts
 
-spec ' ' 'eteindreToutes' 'éteindre les 5 LEDs'
-spec 'r' 'ondeTri' 'onde triangulaire phase _' 'num' 0
-spec ' ' 'chenillard' 'mode 1 : chenillard délai _ ms cycles _' 'num num' 240 1
 spec ' ' 'allerRetour' 'mode 2 : aller-retour délai _ ms cycles _' 'num num' 240 1
-spec ' ' 'extremsCentre' 'mode 3 : extrémités et centre délai _ ms cycles _' 'num num' 240 1
-spec ' ' 'compteurBinaire' 'mode 4 : compteur binaire 5 bits délai _ ms cycles _' 'num num' 240 1
-spec ' ' 'doubleFlash' 'mode 5 : double flash délai _ ms cycles _' 'num num' 240 1
-spec ' ' 'respirationAlternee' 'mode 6 : respiration PWM délai _ ms cycles _' 'num num' 240 1
-spec ' ' 'fonduEnchaine' 'mode 7 : fondu enchaîné PWM délai _ ms cycles _' 'num num' 240 1
-spec ' ' 'vagueLumineuse' 'mode 8 : vague 5 phases PWM délai _ ms cycles _' 'num num' 240 1
-spec ' ' 'battementCardiaque' 'mode 9 : battement cardiaque PWM délai _ ms cycles _' 'num num' 240 1
-spec ' ' 'cometeTrainee' 'mode 10 : comète à traînée PWM délai _ ms cycles _' 'num num' 240 1
-
-to eteindreToutes {
-  analogWriteOp pin1 0
-  analogWriteOp pin2 0
-  analogWriteOp pin3 0
-  analogWriteOp pin4 0
-  analogWriteOp pin5 0
-}
-
-to ondeTri phase {
-  local 'p' (phase % 12)
-  if (p <= 6) {
-    return (p * 170)
-  } else {
-    return ((12 - p) * 170)
-  }
-}
-
-to chenillard delai cycles {
-  repeat cycles {
-    eteindreToutes
-    for broche (makeList pin1 pin2 pin3 pin4 pin5) {
-      digitalWriteOp broche true
-      waitMillis delai
-      digitalWriteOp broche false
-    }
-  }
-}
-
 to allerRetour delai cycles {
   repeat cycles {
     eteindreToutes
-    for broche (makeList pin1 pin2 pin3 pin4 pin5 pin4 pin3 pin2) {
+    for broche ('[data:makeList]' pin1 pin2 pin3 pin4 pin5 pin4 pin3 pin2) {
       digitalWriteOp broche true
       waitMillis delai
       digitalWriteOp broche false
-    }
-  }
-}
-
-to extremsCentre delai cycles {
-  repeat cycles {
-    eteindreToutes
-    digitalWriteOp pin1 true
-    digitalWriteOp pin5 true
-    waitMillis delai
-    eteindreToutes
-    digitalWriteOp pin2 true
-    digitalWriteOp pin4 true
-    waitMillis delai
-    eteindreToutes
-    digitalWriteOp pin3 true
-    waitMillis delai
-    eteindreToutes
-    digitalWriteOp pin2 true
-    digitalWriteOp pin4 true
-    waitMillis delai
-  }
-  eteindreToutes
-}
-
-to compteurBinaire delai cycles {
-  repeat cycles {
-    local 'n' 1
-    repeat 31 {
-      digitalWriteOp pin1 (((n / 16) % 2) == 1)
-      digitalWriteOp pin2 (((n / 8) % 2) == 1)
-      digitalWriteOp pin3 (((n / 4) % 2) == 1)
-      digitalWriteOp pin4 (((n / 2) % 2) == 1)
-      digitalWriteOp pin5 ((n % 2) == 1)
       waitMillis delai
-      n += 1
-    }
-  }
-  eteindreToutes
-}
-
-to doubleFlash delai cycles {
-  repeat cycles {
-    eteindreToutes
-    for broche (makeList pin1 pin2 pin3 pin4 pin5) {
-      repeat 2 {
-        digitalWriteOp broche true
-        waitMillis (delai / 2)
-        digitalWriteOp broche false
-        waitMillis (delai / 2)
-      }
     }
   }
 }
 
-to respirationAlternee delai cycles {
-  local 'pas' (delai / 8)
-  repeat cycles {
-    eteindreToutes
-    for broche (makeList pin1 pin2 pin3 pin4 pin5) {
-      local 'v' 0
-      repeat 8 {
-        v += 128
-        if (v > 1023) { v = 1023 }
-        analogWriteOp broche v
-        waitMillis pas
-      }
-      repeat 8 {
-        v += -128
-        if (v < 0) { v = 0 }
-        analogWriteOp broche v
-        waitMillis pas
-      }
-    }
-  }
-}
-
-to fonduEnchaine delai cycles {
-  local 'pas' (delai / 8)
-  local 'liste' (makeList pin1 pin2 pin3 pin4 pin5)
-  repeat cycles {
-    eteindreToutes
-    for i 5 {
-      local 'courante' (at i liste)
-      local 'suivante' (at ((i % 5) + 1) liste)
-      local 'v' 0
-      repeat 8 {
-        analogWriteOp courante (1023 - v)
-        analogWriteOp suivante v
-        waitMillis pas
-        v += 128
-        if (v > 1023) { v = 1023 }
-      }
-      analogWriteOp courante 0
-    }
-  }
-  eteindreToutes
-}
-
-to vagueLumineuse delai cycles {
-  local 'pas' (delai / 4)
-  repeat cycles {
-    local 't' 0
-    repeat 12 {
-      analogWriteOp pin1 (ondeTri t)
-      analogWriteOp pin2 (ondeTri (t + 2))
-      analogWriteOp pin3 (ondeTri (t + 5))
-      analogWriteOp pin4 (ondeTri (t + 7))
-      analogWriteOp pin5 (ondeTri (t + 10))
-      waitMillis pas
-      t += 1
-    }
-  }
-  eteindreToutes
-}
-
+spec ' ' 'battementCardiaque' 'mode 9 : battement cardiaque PWM délai _ ms cycles _' 'num num' 240 1
 to battementCardiaque delai cycles {
   local 'court' (delai / 3)
   local 'lent' (delai / 2)
   repeat cycles {
     eteindreToutes
-    for broche (makeList pin1 pin2 pin3 pin4 pin5) {
+    for broche ('[data:makeList]' pin1 pin2 pin3 pin4 pin5) {
       analogWriteOp broche 320
       waitMillis court
       analogWriteOp broche 1023
@@ -190,6 +36,20 @@ to battementCardiaque delai cycles {
   }
 }
 
+spec ' ' 'chenillard' 'mode 1 : chenillard délai _ ms cycles _' 'num num' 240 1
+to chenillard delai cycles {
+  repeat cycles {
+    eteindreToutes
+    for broche ('[data:makeList]' pin1 pin2 pin3 pin4 pin5) {
+      digitalWriteOp broche true
+      waitMillis delai
+      digitalWriteOp broche false
+      waitMillis delai
+    }
+  }
+}
+
+spec ' ' 'cometeTrainee' 'mode 10 : comète à traînée PWM délai _ ms cycles _' 'num num' 240 1
 to cometeTrainee delai cycles {
   local 'pas' ((delai * 3) / 5)
   repeat cycles {
@@ -245,8 +105,155 @@ to cometeTrainee delai cycles {
   eteindreToutes
 }
 
-script 50 50 {
+spec ' ' 'compteurBinaire' 'mode 4 : compteur binaire 5 bits délai _ ms cycles _' 'num num' 240 1
+to compteurBinaire delai cycles {
+  repeat cycles {
+    local 'n' 1
+    repeat 31 {
+      digitalWriteOp pin1 (((n / 16) % 2) == 1)
+      digitalWriteOp pin2 (((n / 8) % 2) == 1)
+      digitalWriteOp pin3 (((n / 4) % 2) == 1)
+      digitalWriteOp pin4 (((n / 2) % 2) == 1)
+      digitalWriteOp pin5 ((n % 2) == 1)
+      waitMillis delai
+      n += 1
+    }
+  }
+  eteindreToutes
+}
+
+spec ' ' 'doubleFlash' 'mode 5 : double flash délai _ ms cycles _' 'num num' 240 1
+to doubleFlash delai cycles {
+  repeat cycles {
+    eteindreToutes
+    for broche ('[data:makeList]' pin1 pin2 pin3 pin4 pin5) {
+      repeat 2 {
+        digitalWriteOp broche true
+        waitMillis (delai / 2)
+        digitalWriteOp broche false
+        waitMillis (delai / 2)
+      }
+    }
+  }
+}
+
+spec ' ' 'eteindreToutes' 'éteindre les 5 LEDs'
+to eteindreToutes {
+  digitalWriteOp pin1 false
+  digitalWriteOp pin2 false
+  digitalWriteOp pin3 false
+  digitalWriteOp pin4 false
+  digitalWriteOp pin5 false
+}
+
+spec ' ' 'extremsCentre' 'mode 3 : extrémités et centre délai _ ms cycles _' 'num num' 240 1
+to extremsCentre delai cycles {
+  repeat cycles {
+    eteindreToutes
+    digitalWriteOp pin1 true
+    digitalWriteOp pin5 true
+    waitMillis delai
+    eteindreToutes
+    digitalWriteOp pin2 true
+    digitalWriteOp pin4 true
+    waitMillis delai
+    eteindreToutes
+    digitalWriteOp pin3 true
+    waitMillis delai
+    eteindreToutes
+    digitalWriteOp pin2 true
+    digitalWriteOp pin4 true
+    waitMillis delai
+  }
+  eteindreToutes
+}
+
+spec ' ' 'fonduEnchaine' 'mode 7 : fondu enchaîné PWM délai _ ms cycles _' 'num num' 240 1
+to fonduEnchaine delai cycles {
+  local 'pas' (delai / 8)
+  local 'liste' ('[data:makeList]' pin1 pin2 pin3 pin4 pin5)
+  repeat cycles {
+    eteindreToutes
+    for i 5 {
+      local 'courante' (at i liste)
+      local 'suivante' (at ((i % 5) + 1) liste)
+      local 'v' 0
+      repeat 8 {
+        analogWriteOp courante (1023 - v)
+        analogWriteOp suivante v
+        waitMillis pas
+        v += 128
+        if (v > 1023) {
+          v = 1023
+        }
+      }
+      analogWriteOp courante 0
+    }
+  }
+  eteindreToutes
+}
+
+spec 'r' 'ondeTri' 'onde triangulaire phase _' 'num' 0
+to ondeTri phase {
+  local 'p' (phase % 12)
+  if (p <= 6) {
+    return (p * 170)
+  } else {
+    return ((12 - p) * 170)
+  }
+}
+
+spec ' ' 'respirationAlternee' 'mode 6 : respiration PWM délai _ ms cycles _' 'num num' 240 1
+to respirationAlternee delai cycles {
+  local 'pas' (delai / 8)
+  repeat cycles {
+    eteindreToutes
+    for broche ('[data:makeList]' pin1 pin2 pin3 pin4 pin5) {
+      local 'v' 0
+      repeat 8 {
+        v += 128
+        if (v > 1023) {
+          v = 1023
+        }
+        analogWriteOp broche v
+        waitMillis pas
+      }
+      repeat 8 {
+        v += -128
+        if (v < 0) {
+          v = 0
+        }
+        analogWriteOp broche v
+        waitMillis pas
+      }
+    }
+  }
+}
+
+spec ' ' 'vagueLumineuse' 'mode 8 : vague 5 phases PWM délai _ ms cycles _' 'num num' 240 1
+to vagueLumineuse delai cycles {
+  local 'pas' (delai / 4)
+  repeat cycles {
+    local 't' 0
+    repeat 12 {
+      analogWriteOp pin1 (ondeTri t)
+      analogWriteOp pin2 (ondeTri (t + 2))
+      analogWriteOp pin3 (ondeTri (t + 5))
+      analogWriteOp pin4 (ondeTri (t + 7))
+      analogWriteOp pin5 (ondeTri (t + 10))
+      waitMillis pas
+      t += 1
+    }
+  }
+  eteindreToutes
+}
+
+script 533 131 {
 whenStarted
+comment 'QliiC Lab :: Jeu de lumières avec 5 LEDs
+
+http://qliic.org
+by Francois Belleau'
 pin1 = 12
 pin2 = 14
 pin3 = 27
@@ -254,53 +261,33 @@ pin4 = 33
 pin5 = 32
 pinBouton = 13
 mode = 1
-delai = 240
+delai = 250
 cycles = 1
 forever {
-  if (mode == 1) {
-    chenillard delai cycles
-  }
-  if (mode == 2) {
-    allerRetour delai cycles
-  }
-  if (mode == 3) {
-    extremsCentre delai cycles
-  }
-  if (mode == 4) {
-    compteurBinaire delai cycles
-  }
-  if (mode == 5) {
-    doubleFlash delai cycles
-  }
-  if (mode == 6) {
-    respirationAlternee delai cycles
-  }
-  if (mode == 7) {
-    fonduEnchaine delai cycles
-  }
-  if (mode == 8) {
-    vagueLumineuse delai cycles
-  }
-  if (mode == 9) {
-    battementCardiaque delai cycles
-  }
-  if (mode == 10) {
-    cometeTrainee delai cycles
-  }
+  if (mode == 1) {chenillard delai cycles}
+  if (mode == 2) {allerRetour delai cycles}
+  if (mode == 3) {extremsCentre delai cycles}
+  if (mode == 4) {compteurBinaire delai cycles}
+  if (mode == 5) {doubleFlash delai cycles}
+  if (mode == 6) {respirationAlternee delai cycles}
+  if (mode == 7) {fonduEnchaine delai cycles}
+  if (mode == 8) {vagueLumineuse delai cycles}
+  if (mode == 9) {battementCardiaque delai cycles}
+  if (mode == 10) {cometeTrainee delai cycles}
 }
 }
 
-script 420 50 {
+script 1071 142 {
 whenStarted
 forever {
-  if (not (digitalReadOp pinBouton true)) {
+  if (not (digitalReadOp pinBouton 'up')) {
+    waitMillis 1000
     mode += 1
     if (mode > 10) {
       mode = 1
     }
-    eteindreToutes
-    waitMillis 250
-    waitUntil (digitalReadOp pinBouton true)
+    sayIt mode
   }
 }
 }
+
