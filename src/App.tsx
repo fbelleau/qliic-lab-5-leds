@@ -1,11 +1,10 @@
-import { ArrowRight, Download, ExternalLink, Globe } from 'lucide-react';
+import { ArrowRight, ChevronDown, ExternalLink, Globe } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BreadboardSimulator } from './components/BreadboardSimulator';
 import { MicroBlocksVisual } from './components/MicroBlocksVisual';
 import { PedagogicalGuidePage } from './components/PedagogicalGuidePage';
 import {
   ScriptCodePanel,
-  buildLocalizedUbp,
   buildMicroBlocksUrl,
 } from './components/ScriptCodePanel';
 import { WiringGuidePage } from './components/WiringGuidePage';
@@ -232,27 +231,7 @@ export default function App() {
     URL.revokeObjectURL(url);
   }, []);
 
-  const completeScriptText = useMemo(
-    () =>
-      buildLocalizedUbp(
-        PROCEDURES,
-        pins,
-        buttonPin,
-        activeMode,
-        delayMs,
-        cycles,
-        board.name,
-        t.scriptPanel.descComplete,
-        t
-      ),
-    [pins, buttonPin, activeMode, delayMs, cycles, board.name, t]
-  );
-
   const completeMicroBlocksUrl = useMemo(() => buildMicroBlocksUrl(), []);
-
-  const handleHeaderDownload = () => {
-    handleDownloadUbp(completeScriptText, 'qliic-led5.ubp');
-  };
 
   const navItems: Array<{ id: PageId; label: string }> = [
     { id: 'studio', label: gt.pageNav.studio },
@@ -302,16 +281,6 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={handleHeaderDownload}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">{t.nav.downloadUbp}</span>
-              <span className="sm:hidden">.ubp</span>
-            </button>
-
             <a
               href={completeMicroBlocksUrl}
               target="_blank"
@@ -354,32 +323,30 @@ export default function App() {
             {board.name} · LEDs GPIO {pins.join(', ')} · BTN Pin {buttonPin} · mode = {activeMode}/10 · {delayMs} ms
           </div>
 
-          {/* 6-Language Switcher (FR / EN / ES / PT / DE / AR) */}
-          <div className="flex items-center gap-2 shrink-0">
-            <Globe className="w-4 h-4 text-slate-500 shrink-0" aria-hidden="true" />
-            <div
-              role="group"
+          {/* 6-Language Dropdown (FR / EN / ES / PT / DE / AR) */}
+          <label className="relative flex items-center shrink-0">
+            <span className="sr-only">{t.hero.languageLabel}</span>
+            <Globe
+              aria-hidden="true"
+              className="w-4 h-4 text-slate-500 absolute start-2.5 pointer-events-none"
+            />
+            <select
+              value={locale}
+              onChange={(e) => setLocale(e.target.value as Locale)}
               aria-label={t.hero.languageLabel}
-              className="inline-flex items-center p-1 bg-slate-200/70 rounded-lg"
+              className="appearance-none bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold rounded-lg ps-8 pe-7 py-2 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-blue-700"
             >
               {LOCALE_OPTIONS.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setLocale(opt.id)}
-                  aria-pressed={locale === opt.id}
-                  title={opt.nativeLabel}
-                  className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    locale === opt.id
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {opt.id === 'ar' ? opt.nativeLabel : opt.shortLabel}
-                </button>
+                <option key={opt.id} value={opt.id}>
+                  {opt.shortLabel} · {opt.nativeLabel}
+                </option>
               ))}
-            </div>
-          </div>
+            </select>
+            <ChevronDown
+              aria-hidden="true"
+              className="w-3.5 h-3.5 text-slate-500 absolute end-2 pointer-events-none"
+            />
+          </label>
         </div>
 
         {/* PAGE 1: STUDIO & SIMULATEUR */}
