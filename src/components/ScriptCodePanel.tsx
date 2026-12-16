@@ -8,8 +8,28 @@ import {
 } from '../data/microblocksData';
 import { TranslationBundle } from '../i18n/translations';
 
-export function buildMicroBlocksUrl(ubpScript: string): string {
-  return `https://microblocks.fun/run/microblocks.html#scripts=${encodeURIComponent(ubpScript)}`;
+const DEFAULT_STATIC_UBP_URL =
+  'https://fbelleau.github.io/qliic-lab-5-leds/qliic-led5.ubp';
+
+export function getStaticUbpUrl(): string {
+  if (typeof window === 'undefined') {
+    return DEFAULT_STATIC_UBP_URL;
+  }
+  const { protocol, hostname, href } = window.location;
+  const isPrivateOrLocal =
+    protocol !== 'https:' ||
+    hostname === 'localhost' ||
+    hostname === '127.0.0.1' ||
+    hostname.endsWith('.run.app');
+  if (isPrivateOrLocal) {
+    return DEFAULT_STATIC_UBP_URL;
+  }
+  const baseUrl = new URL(import.meta.env.BASE_URL || './', href);
+  return new URL('qliic-led5.ubp', baseUrl).href;
+}
+
+export function buildMicroBlocksUrl(): string {
+  return `https://microblocks.fun/run/microblocks.html#project=${getStaticUbpUrl()}`;
 }
 
 interface ScriptCodePanelProps {
@@ -297,12 +317,12 @@ export function ScriptCodePanel({
 
   const filename =
     scope === 'complete'
-      ? 'qliic_lab_5_leds_10_modes.ubp'
+      ? 'qliic-led5.ubp'
       : scope === 'pwm'
         ? 'qliic_lab_5_leds_5_pwm.ubp'
         : `qliic_lab_mode_${activeProcedure.number}_${activeProcedure.ubpName}.ubp`;
 
-  const microblocksUrl = buildMicroBlocksUrl(scriptText);
+  const microblocksUrl = buildMicroBlocksUrl();
   const lines = scriptText.trimEnd().split('\n');
 
   const handleCopy = async () => {

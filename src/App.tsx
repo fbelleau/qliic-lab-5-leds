@@ -248,13 +248,10 @@ export default function App() {
     [pins, buttonPin, activeMode, delayMs, cycles, board.name, t]
   );
 
-  const completeMicroBlocksUrl = useMemo(
-    () => buildMicroBlocksUrl(completeScriptText),
-    [completeScriptText]
-  );
+  const completeMicroBlocksUrl = useMemo(() => buildMicroBlocksUrl(), []);
 
   const handleHeaderDownload = () => {
-    handleDownloadUbp(completeScriptText, 'qliic_lab_5_leds_10_modes.ubp');
+    handleDownloadUbp(completeScriptText, 'qliic-led5.ubp');
   };
 
   const navItems: Array<{ id: PageId; label: string }> = [
