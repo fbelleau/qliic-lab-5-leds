@@ -90,7 +90,7 @@ export interface GuidePageTranslations {
 export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
   fr: {
     pageNav: {
-      studio: 'Studio & Simulateur',
+      studio: 'Simulateur',
       wiring: 'Montage',
       pedagogy: 'Guide pédagogique',
     },
@@ -287,7 +287,7 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
 
   en: {
     pageNav: {
-      studio: 'Studio & Simulator',
+      studio: 'Simulator',
       wiring: 'Wiring Guide',
       pedagogy: 'Teaching Guide',
     },
@@ -484,7 +484,7 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
 
   es: {
     pageNav: {
-      studio: 'Estudio y Simulador',
+      studio: 'Simulador',
       wiring: 'Montaje',
       pedagogy: 'Guía pedagógica',
     },
@@ -681,7 +681,7 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
 
   pt: {
     pageNav: {
-      studio: 'Estúdio e Simulador',
+      studio: 'Simulador',
       wiring: 'Montagem',
       pedagogy: 'Guia pedagógico',
     },
@@ -878,7 +878,7 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
 
   de: {
     pageNav: {
-      studio: 'Studio & Simulator',
+      studio: 'Simulator',
       wiring: 'Aufbau',
       pedagogy: 'Lehrleitfaden',
     },
@@ -1075,7 +1075,7 @@ export const GUIDE_TRANSLATIONS: Record<Locale, GuidePageTranslations> = {
 
   ar: {
     pageNav: {
-      studio: 'المحاكي والبرنامج',
+      studio: 'المحاكي',
       wiring: 'دليل التوصيل',
       pedagogy: 'الدليل التربوي',
     },
