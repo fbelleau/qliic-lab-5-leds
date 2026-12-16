@@ -1,6 +1,22 @@
-GP Scripts
+module main
+author 'QliiC Lab'
+version 1 0 
+description 'QliiC Lab :: Jeu de lumières 5 LEDs (10 modes par bouton Pin 13) (ESP32 DevKit · LEDs 12, 14, 27, 33, 32 · BTN 13)'
+variables pin1 pin2 pin3 pin4 pin5 pinBouton mode delai cycles 
 
-spec ' ' 'allerRetour' 'mode 2 : aller-retour délai _ ms cycles _' 'num num' 240 1
+  spec ' ' 'eteindreToutes' 'éteindre les 5 LEDs'
+  spec 'r' 'ondeTri' 'onde triangulaire phase _' 'num' 0
+  spec ' ' 'chenillard' 'mode 1 : chenillard délai _ ms cycles _' 'num num' 240 1
+  spec ' ' 'allerRetour' 'mode 2 : aller-retour délai _ ms cycles _' 'num num' 240 1
+  spec ' ' 'extremsCentre' 'mode 3 : extrémités et centre délai _ ms cycles _' 'num num' 240 1
+  spec ' ' 'compteurBinaire' 'mode 4 : compteur binaire 5 bits délai _ ms cycles _' 'num num' 240 1
+  spec ' ' 'doubleFlash' 'mode 5 : double flash délai _ ms cycles _' 'num num' 240 1
+  spec ' ' 'respirationAlternee' 'mode 6 : respiration PWM délai _ ms cycles _' 'num num' 240 1
+  spec ' ' 'fonduEnchaine' 'mode 7 : fondu enchaîné PWM délai _ ms cycles _' 'num num' 240 1
+  spec ' ' 'vagueLumineuse' 'mode 8 : vague 5 phases PWM délai _ ms cycles _' 'num num' 240 1
+  spec ' ' 'battementCardiaque' 'mode 9 : battement cardiaque PWM délai _ ms cycles _' 'num num' 240 1
+  spec ' ' 'cometeTrainee' 'mode 10 : comète à traînée PWM délai _ ms cycles _' 'num num' 240 1
+
 to allerRetour delai cycles {
   repeat cycles {
     eteindreToutes
@@ -8,12 +24,10 @@ to allerRetour delai cycles {
       digitalWriteOp broche true
       waitMillis delai
       digitalWriteOp broche false
-      waitMillis delai
     }
   }
 }
 
-spec ' ' 'battementCardiaque' 'mode 9 : battement cardiaque PWM délai _ ms cycles _' 'num num' 240 1
 to battementCardiaque delai cycles {
   local 'court' (delai / 3)
   local 'lent' (delai / 2)
@@ -36,7 +50,6 @@ to battementCardiaque delai cycles {
   }
 }
 
-spec ' ' 'chenillard' 'mode 1 : chenillard délai _ ms cycles _' 'num num' 240 1
 to chenillard delai cycles {
   repeat cycles {
     eteindreToutes
@@ -44,12 +57,10 @@ to chenillard delai cycles {
       digitalWriteOp broche true
       waitMillis delai
       digitalWriteOp broche false
-      waitMillis delai
     }
   }
 }
 
-spec ' ' 'cometeTrainee' 'mode 10 : comète à traînée PWM délai _ ms cycles _' 'num num' 240 1
 to cometeTrainee delai cycles {
   local 'pas' ((delai * 3) / 5)
   repeat cycles {
@@ -105,7 +116,6 @@ to cometeTrainee delai cycles {
   eteindreToutes
 }
 
-spec ' ' 'compteurBinaire' 'mode 4 : compteur binaire 5 bits délai _ ms cycles _' 'num num' 240 1
 to compteurBinaire delai cycles {
   repeat cycles {
     local 'n' 1
@@ -122,7 +132,6 @@ to compteurBinaire delai cycles {
   eteindreToutes
 }
 
-spec ' ' 'doubleFlash' 'mode 5 : double flash délai _ ms cycles _' 'num num' 240 1
 to doubleFlash delai cycles {
   repeat cycles {
     eteindreToutes
@@ -137,7 +146,6 @@ to doubleFlash delai cycles {
   }
 }
 
-spec ' ' 'eteindreToutes' 'éteindre les 5 LEDs'
 to eteindreToutes {
   digitalWriteOp pin1 false
   digitalWriteOp pin2 false
@@ -146,7 +154,6 @@ to eteindreToutes {
   digitalWriteOp pin5 false
 }
 
-spec ' ' 'extremsCentre' 'mode 3 : extrémités et centre délai _ ms cycles _' 'num num' 240 1
 to extremsCentre delai cycles {
   repeat cycles {
     eteindreToutes
@@ -168,7 +175,6 @@ to extremsCentre delai cycles {
   eteindreToutes
 }
 
-spec ' ' 'fonduEnchaine' 'mode 7 : fondu enchaîné PWM délai _ ms cycles _' 'num num' 240 1
 to fonduEnchaine delai cycles {
   local 'pas' (delai / 8)
   local 'liste' ('[data:makeList]' pin1 pin2 pin3 pin4 pin5)
@@ -193,7 +199,6 @@ to fonduEnchaine delai cycles {
   eteindreToutes
 }
 
-spec 'r' 'ondeTri' 'onde triangulaire phase _' 'num' 0
 to ondeTri phase {
   local 'p' (phase % 12)
   if (p <= 6) {
@@ -203,7 +208,6 @@ to ondeTri phase {
   }
 }
 
-spec ' ' 'respirationAlternee' 'mode 6 : respiration PWM délai _ ms cycles _' 'num num' 240 1
 to respirationAlternee delai cycles {
   local 'pas' (delai / 8)
   repeat cycles {
@@ -230,7 +234,6 @@ to respirationAlternee delai cycles {
   }
 }
 
-spec ' ' 'vagueLumineuse' 'mode 8 : vague 5 phases PWM délai _ ms cycles _' 'num num' 240 1
 to vagueLumineuse delai cycles {
   local 'pas' (delai / 4)
   repeat cycles {
@@ -248,7 +251,7 @@ to vagueLumineuse delai cycles {
   eteindreToutes
 }
 
-script 533 131 {
+script 63 62 {
 whenStarted
 comment 'QliiC Lab :: Jeu de lumières avec 5 LEDs
 
@@ -261,7 +264,7 @@ pin4 = 33
 pin5 = 32
 pinBouton = 13
 mode = 1
-delai = 250
+delai = 240
 cycles = 1
 forever {
   if (mode == 1) {chenillard delai cycles}
@@ -277,17 +280,17 @@ forever {
 }
 }
 
-script 1071 142 {
+script 663 71 {
 whenStarted
 forever {
-  if (not (digitalReadOp pinBouton 'up')) {
-    waitMillis 1000
+  if (not (digitalReadOp pinBouton true)) {
     mode += 1
     if (mode > 10) {
       mode = 1
     }
     sayIt mode
+    eteindreToutes
+    waitMillis 1000
   }
 }
 }
-
